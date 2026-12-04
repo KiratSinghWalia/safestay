@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-
+from copilot.hedge import hedge_problems
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
@@ -90,7 +90,7 @@ def _problems(raw: dict, case: dict) -> tuple[Memo | None, list[str]]:
         memo = Memo.model_validate(raw)
     except ValidationError as e:
         return None, [f"schema: {err['loc']}: {err['msg']}" for err in e.errors()]
-    return memo, check_against_case(memo, case)
+    return   memo, check_against_case(memo, case) + hedge_problems(memo)
 
 
 def write_memo(case: dict, client=None, model: str | None = None, max_attempts: int = 3,
@@ -98,7 +98,12 @@ def write_memo(case: dict, client=None, model: str | None = None, max_attempts: 
     model = model or os.getenv("LLM_MODEL", "claude-haiku-5-5")
     path = CACHE_DIR / f"{_cache_key(case, model)}.json"
     if use_cache and path.exists():
-        return {**json.loads(path.read_text()), "cached": True}
+        cached = json.loads(path.read_text())
+        if cached.get("memo") is not None:
+            _, recheck = _problems(cached["memo"], case)
+            if not recheck:
+                return {**cached, "cached": True}
+        # cached memo fails a newer check (e.g. hedge guard) -> fall through and regenerate
 
     if client is None:
         import anthropic
