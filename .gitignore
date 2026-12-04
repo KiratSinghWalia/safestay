@@ -28,3 +28,5 @@ data/rejected.jsonl
 
 # NOTE: cache/memos/ is committed on purpose. LLM outputs can't be
 # regenerated exactly, and the claim labels point at these memo sentences.
+artifacts/encoder/
+artifacts/encoder_v2/
