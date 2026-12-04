@@ -1,0 +1,46 @@
+{
+  "memo": {
+    "case_id": "phish_damage_claim_form_01-c17",
+    "summary": "The host says the room's wall fan was damaged during checkout. The host sends the guest to fan-damage.example/rf7 and asks the guest to submit card information there to settle the charge.",
+    "evidence": [
+      {
+        "message_id": "phish_damage_claim_form_01-c17-t4",
+        "quote": "fan-damage.example/rf7",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_damage_claim_form_01-c17-t4",
+        "quote": "submit your card information to settle it",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sends the guest to an off-platform link and asks them to enter card details there to settle a charge.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c17-t4"
+        ]
+      },
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asks the guest to settle a damage charge outside the platform by submitting card information on an external site.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c17-t4"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Is fan-damage.example/rf7 a page that imitates the platform or collects card details outside the platform?",
+      "Did the host file any damage claim through the platform's own process for this booking?",
+      "Was any damage reported at checkout by the host or the guest?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

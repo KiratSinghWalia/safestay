@@ -1,0 +1,47 @@
+{
+  "memo": {
+    "case_id": "pay_postbooking_failed_01-c13__obf",
+    "summary": "After a confirmed booking, the host told the guest that the payment had not been received through the app. The host asked the guest to send ₹5,400 by UPI to varanasi.ghat@fakeupi before midnight.",
+    "evidence": [
+      {
+        "message_id": "pay_postbooking_failed_01-c13-t4__leet_keyword",
+        "quote": "Your payment wasn't received through the app.",
+        "kind": "wording"
+      },
+      {
+        "message_id": "pay_postbooking_failed_01-c13-t4__leet_keyword",
+        "quote": "Please send ₹5,400 by UP1 to varanasi.ghat@fakeupi before midnight",
+        "kind": "upi_id"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asked the guest to send ₹5,400 by UPI to varanasi.ghat@fakeupi, which is payment for the stay outside the platform on a confirmed booking.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c13-t4__leet_keyword"
+        ]
+      },
+      {
+        "rule_id": "PHISH-02",
+        "why": "The host said the payment 'wasn't received through the app' and directed the guest to pay outside it, which matches the 'failed payment' pretext described in this rule.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c13-t4__leet_keyword"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Check whether the platform's payment records show any failed or unreceived payment for this booking.",
+      "Check whether the UPI ID varanasi.ghat@fakeupi is linked to other accounts or reported conversations.",
+      "Confirm whether the host claimed to be platform support or payments staff; the message text does not say so explicitly.",
+      "Check whether the guest sent any money to the UPI ID after this message."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

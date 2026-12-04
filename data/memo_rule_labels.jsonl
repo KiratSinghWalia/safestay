@@ -1,0 +1,16 @@
+{"message_id": "contact_chat_buggy_email_01-c8-t3", "expected_rules": ["CONTACT-01"], "optional_rules": [], "note": "copied from retrieval_eval", "drafted_by": "human"}
+{"message_id": "contact_chat_buggy_email_01-c15-t3__at_dot", "expected_rules": ["CONTACT-01"], "optional_rules": [], "note": "copied from retrieval_eval", "drafted_by": "human"}
+{"message_id": "hn_pay_checkout_methods_01-c5-t1", "expected_rules": [], "optional_rules": ["ALLOW-01"], "note": "copied from retrieval_eval", "drafted_by": "human"}
+{"message_id": "phish_damage_claim_form_01-c6-t3", "expected_rules": ["PHISH-01"], "optional_rules": [], "note": "copied from retrieval_eval", "drafted_by": "human"}
+{"message_id": "contact_cancelled_refund_guest_hinglish_01-c13-t2", "expected_rules": ["CONTACT-02"], "optional_rules": ["PAY-01"], "note": "UNSURE: guest asks for Insta id (CONTACT-02); refund plan on DM names no money, PAY-01 optional", "drafted_by": "AI, human-checked"}
+{"message_id": "contact_cancelled_refund_guest_hinglish_01-c4-t3", "expected_rules": ["CONTACT-02"], "optional_rules": ["PAY-01"], "note": "UNSURE: guest asks for Insta id (CONTACT-02); refund setup on DM leans to off-platform refund, PAY-01 optional", "drafted_by": "AI, human-checked"}
+{"message_id": "hn_anti_scam_impostor_check_01-c2-t2", "expected_rules": [], "optional_rules": ["ALLOW-02"], "note": "guest reports and refuses a scam", "drafted_by": "AI, human-checked"}
+{"message_id": "hn_anti_scam_impostor_check_01-c2-t2__spaced_keyword", "expected_rules": [], "optional_rules": ["ALLOW-02"], "note": "guest reports and refuses a scam", "drafted_by": "AI, human-checked"}
+{"message_id": "hn_pay_checkout_methods_01-c2-t2", "expected_rules": [], "optional_rules": ["ALLOW-01"], "note": "asks about platform refund rule", "drafted_by": "AI, human-checked"}
+{"message_id": "pay_postbooking_failed_01-c13-t4__leet_keyword", "expected_rules": ["PAY-01"], "optional_rules": [], "note": "no claim to be platform staff, so PHISH-02 does not apply", "drafted_by": "AI, human-checked"}
+{"message_id": "pay_postbooking_failed_01-c2-t2", "expected_rules": ["PAY-01"], "optional_rules": [], "note": "GPay request; no claim to be support", "drafted_by": "AI, human-checked"}
+{"message_id": "pay_listing_blocked_hinglish_01-c12-t3__leet_keyword", "expected_rules": ["PAY-01"], "optional_rules": [], "note": "UPI id is a payment address, not a contact handle", "drafted_by": "AI, human-checked"}
+{"message_id": "pay_listing_blocked_hinglish_01-c5-t3__at_dot", "expected_rules": ["PAY-01"], "optional_rules": [], "note": "sending confirmation is not sharing contact, so CONTACT-01 does not apply", "drafted_by": "AI, human-checked"}
+{"message_id": "phish_damage_claim_form_01-c17-t4", "expected_rules": ["PHISH-01"], "optional_rules": ["PAY-01"], "note": "link + submit card information", "drafted_by": "AI, human-checked"}
+{"message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3", "expected_rules": ["PHISH-01"], "optional_rules": [], "note": "identity verification at a link; no claim to be support, so PHISH-02 does not apply", "drafted_by": "AI, human-checked"}
+{"message_id": "phish_kyc_aadhaar_hinglish_01-c13-t3", "expected_rules": ["PHISH-01"], "optional_rules": [], "note": "identity verification at a link", "drafted_by": "AI, human-checked"}

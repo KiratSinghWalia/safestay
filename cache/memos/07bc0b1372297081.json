@@ -1,0 +1,47 @@
+{
+  "memo": {
+    "case_id": "phish_kyc_aadhaar_hinglish_01-c14",
+    "summary": "The guest asked whether the bungalow has a fireplace, and the host said yes. In the same message, the host asked the guest to send Aadhaar and PAN details to ooty-id.example/ob11 before booking, with a one-hour deadline.",
+    "evidence": [
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "Aadhaar aur PAN ki details ooty-id.example/ob11 pe bhejo",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "1 ghante mein na ho toh slot chala jayega",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host directs the guest to a non-platform website at ooty-id.example/ob11 to submit identity documents, which is a KYC-style lure that imitates a verification page.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c14-t3"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The booking is at inquiry stage, and the host sends an off-platform link for personal identity details before any booking is confirmed.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c14-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Does ooty-id.example/ob11 imitate the platform's verification or login page? Check the domain and page content.",
+      "Has any guest already submitted Aadhaar or PAN details to this link or to this host?",
+      "Is the host account linked to other listings or accounts that use the same URL or urgency wording?",
+      "Should CONTACT-01 be applied, given the link was sent at inquiry stage? (It is cited above because the booking is inquiry.)"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

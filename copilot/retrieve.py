@@ -79,17 +79,17 @@ class RuleRetriever:
 
 def label_safety_net(rules: list[dict], scores: list[float], label: str | None,
                      k: int, min_score: float) -> list[dict]:
-    """Option D, shared by every retriever: keep the top-k TEXT matches above min_score;
-    if none is from the detector label's category, ADD that category's best rule (via label)."""
+    """Option D2 (Ch4): keep the top-k TEXT matches above min_score; then ADD every rule of
+    the detector label's category that is missing (via label). Ch4 evidence: all 4 missed
+    memo rules were never retrieved because D added only ONE rule per category."""
     ranked = sorted(zip(rules, scores), key=lambda x: -x[1])
     hits = [{"rule_id": r["id"], "score": round(float(s), 3), "via": "text"}
             for r, s in ranked[:k] if s > min_score]
     if label:
         got = {h["rule_id"] for h in hits}
-        same_cat = [(r, s) for r, s in ranked if r["category"] == label]
-        if same_cat and not any(r["id"] in got for r, _ in same_cat):
-            r, s = same_cat[0]
-            hits.append({"rule_id": r["id"], "score": round(float(s), 3), "via": "label"})
+        for r, s in ranked:
+            if r["category"] == label and r["id"] not in got:
+                hits.append({"rule_id": r["id"], "score": round(float(s), 3), "via": "label"})
     return hits
 
 

@@ -1,0 +1,39 @@
+{
+  "memo": {
+    "case_id": "pay_postbooking_failed_01-c2",
+    "summary": "The host, on a confirmed booking, asked the guest to pay ₹9,200 by GPay to priya.bandra@fakeupi. The host said the stay would go back on the calendar tonight if the guest did not pay.",
+    "evidence": [
+      {
+        "message_id": "pay_postbooking_failed_01-c2-t2",
+        "quote": "Can you GPay ₹9,200 to priya.bandra@fakeupi now?",
+        "kind": "upi_id"
+      },
+      {
+        "message_id": "pay_postbooking_failed_01-c2-t2",
+        "quote": "Otherwise the studio goes back on the calendar tonight.",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asked the guest to send the ₹9,200 payment for the stay to a UPI ID outside the platform, after the booking was confirmed.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c2-t2"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm whether the Airbnb card charge actually failed on the platform side.",
+      "Check whether priya.bandra@fakeupi is linked to the host account or any other listing.",
+      "Check whether the host has sent similar off-platform payment requests to other guests."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

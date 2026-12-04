@@ -1,0 +1,34 @@
+{
+  "memo": {
+    "case_id": "contact_chat_buggy_email_01-c15__obf",
+    "summary": "The host wrote that the chat is buggy and messages arrive late. The host then asked the guest to email an address at example dot com, which is written out in spelled-out form.",
+    "evidence": [
+      {
+        "message_id": "contact_chat_buggy_email_01-c15-t3__at_dot",
+        "quote": "Just email me at bandra dot 1bhk dot host at the rate example dot com",
+        "kind": "email"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The host shared an email address to move the conversation off-platform while the booking is still at inquiry stage.",
+        "message_ids": [
+          "contact_chat_buggy_email_01-c15-t3__at_dot"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm the spelled-out address 'bandra dot 1bhk dot host at the rate example dot com' resolves to bandra.1bhk.host@example.com, as the detector extracted.",
+      "Check whether the host has sent other off-platform contact details in earlier or later messages of this booking.",
+      "Verify the 'buggy chat' claim against platform delivery logs for this conversation."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

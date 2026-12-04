@@ -1,0 +1,42 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c13",
+    "summary": "The guest said a problem at home forced a cancellation. The guest then asked the host for their Instagram ID and offered to explain a refund plan over DM.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c13-t2",
+        "quote": "Aapki insta id hai? DM karta hu, wahan refund ka plan bata dunga",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest offered to discuss a refund plan through Instagram DM, which moves refund settlement off the platform.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c13-t2"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-02",
+        "why": "The guest asked the host for their Instagram ID, a messaging handle, on a booking that is cancelled and not confirmed.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c13-t2"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "No phone number, UPI ID, email or URL appears in the messages; confirm whether any handle was later shared outside the case export.",
+      "Did the host reply to the Instagram request or move to DM? The case has no host reply after turn 2.",
+      "Was any refund actually paid or agreed outside the platform?",
+      "Is the booking cancelled before or after the stay was confirmed? The export marks it cancelled throughout, but the confirmation date is not shown."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}
