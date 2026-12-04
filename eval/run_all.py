@@ -48,6 +48,7 @@ INPUT_FILES = [
     "data/final/test.jsonl",
     "data/minimal_pairs.jsonl",
     "data/retrieval_eval.jsonl",
+    "data/claim_labels.jsonl",
     "data/claim_labels_v2.jsonl",
     "policy/rules.yml",
     "artifacts/detector_meta.json",
