@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# macOS + tools
+.DS_Store
+.pytest_cache/
+
+# Environments and secrets
+.venv
+.env
+
+# Rebuildable outputs (made by code)
+artifacts/*.joblib
+reports/
+data/cache/
+
+# Chapter 1 intermediates
+data/old/
+data/generated*.jsonl
+data/messages_aug.jsonl
+data/rejected.jsonl
+
+# NOTE: cache/memos/ is committed on purpose. LLM outputs can't be
+# regenerated exactly, and the claim labels point at these memo sentences.

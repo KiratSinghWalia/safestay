@@ -1,0 +1,42 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c4",
+    "summary": "The booking is cancelled. The host asked whether the guest cancelled it, and the guest said it was due to a family emergency at home. In the flagged turn, the guest asks the host to share their Instagram ID so they can continue on DM and set up the refund there.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c4-t3",
+        "quote": "Aapka insta id bhej do, wahan DM karke refund ka setup kar lenge",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest proposes settling the refund off-platform through Instagram DM, which falls under the rule covering refunds settled outside the platform.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c4-t3"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The guest asks for the host's Instagram ID to move the conversation to DM, and the booking is cancelled, which is the stage where contact-sharing rules apply.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c4-t3"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "No phone number, UPI ID, email, or URL appears in the messages; the Instagram ID was requested but not actually shared. The flag rests on wording alone.",
+      "Check whether the host replied with an Instagram handle or moved to DM after the flagged turn.",
+      "Confirm whether any refund was actually sent or agreed off-platform.",
+      "The host's turn 2 said 'Refund process ho jayega', which suggests the platform refund was in progress. Confirm the refund path used."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

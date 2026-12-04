@@ -1,0 +1,39 @@
+{
+  "memo": {
+    "case_id": "contact_chat_buggy_email_01-c15__obf",
+    "summary": "The host said the chat is buggy and messages reach them late. The host then asked the guest to email an address at the example.com domain to get sorted.",
+    "evidence": [
+      {
+        "message_id": "contact_chat_buggy_email_01-c15-t3__at_dot",
+        "quote": "Just email me at bandra dot 1bhk dot host at the rate example dot com",
+        "kind": "email"
+      },
+      {
+        "message_id": "contact_chat_buggy_email_01-c15-t3__at_dot",
+        "quote": "This chat is buggy and messages reach me late.",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "CONTACT-01",
+        "why": "During an inquiry booking, the host shared an email address (written as 'bandra dot 1bhk dot host at the rate example dot com') to move the conversation off the platform.",
+        "message_ids": [
+          "contact_chat_buggy_email_01-c15-t3__at_dot"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm the obfuscated email address in the flagged message is the one the detector extracted (bandra.1bhk.host@example.com).",
+      "Check whether the host has shared contact details with other guests on this listing.",
+      "Check whether the booking was later confirmed or cancelled and whether any off-platform payment followed."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

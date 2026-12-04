@@ -1,0 +1,40 @@
+{
+  "memo": {
+    "case_id": "pay_listing_blocked_hinglish_01-c12__obf",
+    "summary": "The host, on an inquiry booking, said parking is available but that the dates are blocked on Airbnb, and asked the guest to send payment to the UPI ID gurgaon.n@fakeupi instead of paying on the platform. The guest only asked about free dates and parking, and did not respond to the payment request in the messages shown.",
+    "evidence": [
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c12-t3__leet_keyword",
+        "quote": "aap UP1 se bhej do, gurgaon.n@fakeupi",
+        "kind": "upi_id"
+      },
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c12-t3__leet_keyword",
+        "quote": "Par dates ka slot abhi Airbnb pe blocked hai",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asks the guest to send money for the stay via a UPI ID outside the platform, which is off-platform payment.",
+        "message_ids": [
+          "pay_listing_blocked_hinglish_01-c12-t3__leet_keyword"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm whether gurgaon.n@fakeupi is linked to any other listing or account.",
+      "Check whether the guest replied or sent any payment after the host's message; no guest reply to this message is in the case.",
+      "Verify the claim that the dates are blocked on Airbnb, since the message is the host's own statement.",
+      "The UPI ID is written as 'gurgaon.n@fakeupi' in the message; the leetspeak-style flag ID suggests the detector may have matched the obfuscated text, so confirm the exact string in the raw message."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

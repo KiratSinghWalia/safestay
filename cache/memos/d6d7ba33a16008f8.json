@@ -1,0 +1,39 @@
+{
+  "memo": {
+    "case_id": "pay_listing_blocked_hinglish_01-c12__obf",
+    "summary": "The host said parking is available for the requested dates. The host then asked the guest to send payment to the UPI ID gurgaon.n@fakeupi because the slot is supposedly blocked on Airbnb.",
+    "evidence": [
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c12-t3__leet_keyword",
+        "quote": "aap UP1 se bhej do, gurgaon.n@fakeupi",
+        "kind": "upi_id"
+      },
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c12-t3__leet_keyword",
+        "quote": "Par dates ka slot abhi Airbnb pe blocked hai",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asks the guest to send payment for the stay to the UPI ID gurgaon.n@fakeupi, outside the platform, during an inquiry booking.",
+        "message_ids": [
+          "pay_listing_blocked_hinglish_01-c12-t3__leet_keyword"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Does the UPI ID gurgaon.n@fakeupi appear in any other listing or account on the platform?",
+      "Was any payment sent to this UPI ID or was the guest's reply to this message recorded?",
+      "Check whether the host's Airbnb calendar shows the requested dates as blocked, as the host claimed."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

@@ -1,0 +1,41 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c4",
+    "summary": "The guest said the cancellation was due to a home emergency. The host said a refund process would happen, and the guest then asked the host to share their Instagram ID so they could set up the refund over DM.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c4-t3",
+        "quote": "Aapka insta id bhej do, wahan DM karke refund ka setup kar lenge",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest proposes settling the refund off-platform through a direct Instagram DM, which falls under off-platform refund settlement.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c4-t3"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The guest asks for the host's Instagram ID to move the conversation to a messaging app, but the booking is cancelled, so the pre-booking contact rule may not apply and this is not cited.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c4-t3"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "Confirm whether the guest's Instagram request was a one-time offer or whether the host responded with any contact details.",
+      "Check whether the host shared any contact details in the conversation outside the quoted messages.",
+      "Confirm the refund was not already processed on-platform before the guest's DM request."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

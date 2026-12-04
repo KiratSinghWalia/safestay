@@ -1,0 +1,31 @@
+{
+  "memo": {
+    "case_id": "hn_anti_scam_impostor_check_01-c2__obf",
+    "summary": "The guest asked about booking a villa for 10 people in early November, with parking and early check-in. In the flagged message, the guest reports that an unknown person on WhatsApp asked for a 20% advance by UPI and said he was the owner's manager, and the guest refused.",
+    "evidence": [
+      {
+        "message_id": "hn_anti_scam_impostor_check_01-c2-t2__spaced_keyword",
+        "quote": "a guy on w.h.a.t.s.a.p.p just asked me to pay the 20% advance by u.p.i to his account instead of the app",
+        "kind": "wording"
+      },
+      {
+        "message_id": "hn_anti_scam_impostor_check_01-c2-t2__spaced_keyword",
+        "quote": "Said he's the owner's manager. I told him no",
+        "kind": "wording"
+      }
+    ],
+    "rules": [],
+    "risk_level": "low",
+    "recommended_action": "allow",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "Is the third party who contacted the guest on WhatsApp a real owner or manager? Does the host confirm this?",
+      "Did the guest share any contact details with the third party? The message does not say.",
+      "Does the host account show any outreach to this guest outside the app?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

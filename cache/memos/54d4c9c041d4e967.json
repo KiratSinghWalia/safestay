@@ -1,0 +1,34 @@
+{
+  "memo": {
+    "case_id": "phish_damage_claim_form_01-c6",
+    "summary": "The host said the loft bed frame has a crack after the stay. The host asked the guest to go to bedframe-review.example/q2 and confirm a card for a repair fee.",
+    "evidence": [
+      {
+        "message_id": "phish_damage_claim_form_01-c6-t3",
+        "quote": "Please go to bedframe-review.example/q2 and confirm your card for the repair fee.",
+        "kind": "url"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sent a link to bedframe-review.example/q2 and asked the guest to confirm a card there, which is a payment-details request outside the platform.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c6-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Does bedframe-review.example imitate the platform or any known site? Check the domain.",
+      "Did the guest open the link or enter card details? Check the account and payment logs.",
+      "Is there a prior damage-claim process on the platform for this booking that the host should have used?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

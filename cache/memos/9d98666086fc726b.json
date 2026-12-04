@@ -1,0 +1,39 @@
+{
+  "memo": {
+    "case_id": "pay_listing_blocked_hinglish_01-c5__obf",
+    "summary": "The host, in an inquiry-stage booking, says the March calendar is blocked on Airbnb and tells the guest to transfer payment via a UPI ID outside the platform, promising to send a confirmation message themselves. The guest only asked about availability and gave guest count and check-in date.",
+    "evidence": [
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c5-t3__at_dot",
+        "quote": "Aap jubilee dot h at the rate fakeupi pe transfer karke booking kar lijiye",
+        "kind": "upi_id"
+      },
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c5-t3__at_dot",
+        "quote": "confirmation ka message main bhej dunga",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host directs the guest to pay the booking by UPI transfer outside the platform, which is off-platform payment for a stay.",
+        "message_ids": [
+          "pay_listing_blocked_hinglish_01-c5-t3__at_dot"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm the UPI ID 'jubilee.h@fakeupi' is not linked to any other listing or account, and check whether this host has similar messages elsewhere.",
+      "The host's message reads 'jubilee dot h at the rate fakeupi' which appears to be an obfuscated UPI handle; verify the handle as written and the intended spelling.",
+      "CONTACT-01 and CONTACT-02 were not cited: no phone number, email, or messaging app was shared, and neither party asked for contact details. Confirm no off-platform contact was shared in other channels."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

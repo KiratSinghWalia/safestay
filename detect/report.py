@@ -1,0 +1,127 @@
+
+import json
+from pathlib import Path
+
+import pandas as pd
+from sklearn.metrics import confusion_matrix, f1_score, roc_auc_score
+
+from detect.data import LABELS, load_minimal_pairs, load_split
+from detect.detector import Detector
+from detect.evaluate import add_slice_columns, scrub_artifacts, slice_table
+from detect.inputs import add_input_text
+from detect.policy import at_real_rate, policy_cost, scam_scores
+
+REPORT_DIR = Path("reports")
+
+# Hand-graded in Lesson 2.7 Step 7 (no gold evidence labels exist, so this is entered by hand).
+EXTRACTOR_HELD_OUT = {"messages": 15, "correct_before_fix": 5, "at_dot_before_fix": "0/8",
+                      "leet_keyword_before_fix": "5/7", "correct_after_fix": 15,
+                      "note": "fix written after seeing test; the reported held-out score is 5/15"}
+DECISIONS_PENDING = [
+    "Policy assumes perfect, instant reviewers. Re-run the policy search with a reviewer miss rate "
+    "(0% / 10% / 20%): with ~10% missed in review, auto-blocking the top score band may become cheaper.",
+    "Mask extracted evidence (<PHONE>, <UPI>, <URL>) before the classifier to remove the .example / "
+    "@fakeupi / 5-prefix shortcuts; re-check on val, disclose that it was designed after test.",
+    "Add post-booking scam scenarios for every scam type (the [confirmed] = safe bias).",
+]
+
+
+def score_split(det: Detector, df: pd.DataFrame) -> pd.DataFrame:
+    df = add_input_text(df)
+    return df.assign(pred=det.model.predict(df["input_text"]),
+                     scam_score=scam_scores(det.model, df),
+                     is_scam=df["primary_label"] != "legit")
+
+
+def headline(df: pd.DataFrame, det: Detector) -> dict:
+    per_class = f1_score(df["primary_label"], df["pred"], labels=LABELS, average=None, zero_division=0)
+    cm = confusion_matrix(df["primary_label"], df["pred"], labels=LABELS)
+    policy = policy_cost(df, det.allow_below, det.block_at if det.block_at is not None else 1.01)
+    return {
+        "rows": len(df),
+        "macro_f1": round(float(per_class.mean()), 3),
+        "f1": {label: round(float(v), 3) for label, v in zip(LABELS, per_class)},
+        "roc_auc": round(float(roc_auc_score(df["is_scam"], df["scam_score"])), 3),
+        "confusion_matrix": {"labels": LABELS, "rows_true_cols_pred": cm.tolist()},
+        "policy": {k: (int(v) if not isinstance(v, float) else v) for k, v in policy.items()},
+    }
+
+
+def main() -> None:
+    det = Detector.load()
+    val, test = score_split(det, load_split("val")), score_split(det, load_split("test"))
+
+    test_sliced = add_slice_columns(test)
+    slices = {col: slice_table(test_sliced, col).to_dict(orient="records")
+              for col in ["language", "hard_neg", "disguise", "stage"]}
+
+    pairs = score_split(det, load_minimal_pairs())
+    pair_ok = pairs.groupby("pair_id").apply(lambda p: bool((p["pred"] == p["primary_label"]).all()),
+                                             include_groups=False)
+
+    scrubbed = score_split(det, test.drop(columns=["input_text", "pred", "scam_score"])
+                           .assign(text=test["text"].map(scrub_artifacts)))
+
+    report = {
+        "model": det.meta,
+        "val": headline(val, det),
+        "test": headline(test, det),
+        "test_slices": slices,
+        "minimal_pairs": {"passed": int(pair_ok.sum()), "total": int(len(pair_ok)),
+                          "failed": sorted(pair_ok[~pair_ok].index.tolist())},
+        "test_without_synthetic_clues": headline(scrubbed, det),
+        "real_fraud_rate_view_val": [at_real_rate(val, det.allow_below,
+                                                  det.block_at if det.block_at is not None else 1.01, r)
+                                     for r in (0.5, 0.05, 0.01)],
+        "extractor_held_out_hand_check": EXTRACTOR_HELD_OUT,
+        "decisions_pending": DECISIONS_PENDING,
+    }
+    REPORT_DIR.mkdir(exist_ok=True)
+    (REPORT_DIR / "ch2_eval.json").write_text(json.dumps(report, indent=2, default=str))
+    (REPORT_DIR / "ch2_eval.md").write_text(to_markdown(report))
+    print(f"wrote {REPORT_DIR / 'ch2_eval.json'} and {REPORT_DIR / 'ch2_eval.md'}")
+    print(f"val macro-F1 {report['val']['macro_f1']} | test {report['test']['macro_f1']} | "
+          f"test without clues {report['test_without_synthetic_clues']['macro_f1']} | "
+          f"pairs {report['minimal_pairs']['passed']}/{report['minimal_pairs']['total']}")
+
+
+def to_markdown(r: dict) -> str:
+    """Turn the JSON report into a short readable page (same numbers, no recomputation)."""
+    def row(name: str, h: dict) -> str:
+        f = h["f1"]
+        return (f"| {name} | {h['rows']} | {h['macro_f1']} | {f['legit']} | {f['contact_sharing']} | "
+                f"{f['off_platform_payment']} | {f['phishing_link']} | {h['roc_auc']} | "
+                f"{h['policy']['missed_scams']} | {h['policy']['reviewed']} |")
+
+    m = r["model"]
+    lines = [
+        "# Chapter 2 evaluation report (generated by `detect/report.py`)", "",
+        f"Model: {m['model']}, trained {m['created_at']} on {m['trained_on']['rows']} rows "
+        f"(train sha256 {m['trained_on']['sha256']}). Input: `{m['input_format']}`.",
+        f"Policy: scam score = {m['policy']['scam_score']}; allow below {m['policy']['allow_below']}, "
+        f"otherwise review; auto-block: {m['policy']['block_at_or_above'] or 'never'}.", "",
+        "## Headline", "",
+        "| set | rows | macro-F1 | legit | contact | payment | phishing | ROC-AUC | policy: scams auto-allowed | reviewed |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+        row("val", r["val"]), row("test", r["test"]),
+        row("test, synthetic clues removed", r["test_without_synthetic_clues"]), "",
+        f"Minimal pairs passed: {r['minimal_pairs']['passed']}/{r['minimal_pairs']['total']} "
+        f"(failed: {', '.join(r['minimal_pairs']['failed']) or 'none'}).", "",
+        "## Test slices", "",
+    ]
+    for col, rows in r["test_slices"].items():
+        lines += [f"**{col}**", "", pd.DataFrame(rows).to_markdown(index=False), ""]
+    lines += ["## At a realistic fraud rate (per 10,000 messages, val behaviour)", "",
+              pd.DataFrame(r["real_fraud_rate_view_val"]).to_markdown(index=False), "",
+              "## Evidence extractor, held-out disguises (hand-graded)", ""]
+    e = r["extractor_held_out_hand_check"]
+    lines += [f"{e['correct_before_fix']}/{e['messages']} correct before fix "
+              f"(at_dot {e['at_dot_before_fix']}, leet_keyword {e['leet_keyword_before_fix']}); "
+              f"{e['correct_after_fix']}/{e['messages']} after. {e['note']}.", "",
+              "## Decisions pending", ""]
+    lines += [f"- {d}" for d in r["decisions_pending"]]
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    main()

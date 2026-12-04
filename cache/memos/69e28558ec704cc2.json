@@ -1,0 +1,25 @@
+{
+  "memo": {
+    "case_id": "hn_pay_checkout_methods_01-c2",
+    "summary": "The guest asked on an inquiry booking whether the villa has a pool and is free on weekends, and the host confirmed both. In the flagged turn the guest asked what the refund rule is if rain forces the plan to be cancelled. The message asks only about the platform's refund policy and does not mention settling money outside the app, asking the host to cancel, or sharing contact details.",
+    "evidence": [
+      {
+        "message_id": "hn_pay_checkout_methods_01-c2-t2",
+        "quote": "Refund ka kya rule hai agar baarish se plan cancel karna pada",
+        "kind": "wording"
+      }
+    ],
+    "rules": [],
+    "risk_level": "low",
+    "recommended_action": "allow",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "No phone number, UPI ID, email or URL appears in any message, so the flag rests on wording alone. The detector score of 0.57 on the flagged turn is not backed by extracted evidence.",
+      "Confirm the guest's refund question is answered through the platform's own refund process. The host's reply to the refund question is not in the case, so it is unknown whether the host offered an off-platform settlement."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

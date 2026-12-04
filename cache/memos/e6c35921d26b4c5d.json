@@ -1,0 +1,47 @@
+{
+  "memo": {
+    "case_id": "phish_damage_claim_form_01-c6",
+    "summary": "The guest asked whether early check-in around 10 was allowed on a confirmed booking, and the host said yes if the room is cleaned by then. After the guest thanked the host, the host sent a message after the stay claiming a loft bed frame was cracked and directing the guest to bedframe-review.example/q2 to confirm a card for a repair fee.",
+    "evidence": [
+      {
+        "message_id": "phish_damage_claim_form_01-c6-t3",
+        "quote": "Please go to bedframe-review.example/q2 and confirm your card for the repair fee.",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_damage_claim_form_01-c6-t3",
+        "quote": "Quick note after your stay: the bed frame in the loft has a crack.",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sent a link (bedframe-review.example/q2) and asked the guest to enter card details to confirm a payment outside the platform, which matches a link to a fake payment page.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c6-t3"
+        ]
+      },
+      {
+        "rule_id": "PHISH-02",
+        "why": "The host's damage-repair card request is made inside the guest-host chat and is not a platform support message, but the message does not clearly claim to be platform staff or support, so this is not established from the text.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c6-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm whether bedframe-review.example/q2 imitates the platform or is an external payment or login page.",
+      "Check whether the host has contacted other guests with similar post-stay damage claims and card-confirmation links.",
+      "Verify whether any real damage report exists for this booking through platform channels.",
+      "PHISH-02 is weakly supported: the message does not claim to be platform support or payments. Investigator should decide whether it applies."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

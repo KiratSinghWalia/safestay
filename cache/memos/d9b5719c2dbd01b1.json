@@ -1,0 +1,31 @@
+{
+  "memo": {
+    "case_id": "hn_anti_scam_impostor_check_01-c2__obf",
+    "summary": "The guest is asking about a 10-person villa booking for the first weekend of November, including parking and early check-in, and the host replied that the arrangement works. In the flagged turn, the guest reports that an unknown person on WhatsApp, claiming to be the owner's manager, asked for a 20% advance paid by UPI to a personal account instead of through the app, and the guest refused and is checking with the host.",
+    "evidence": [
+      {
+        "message_id": "hn_anti_scam_impostor_check_01-c2-t2__spaced_keyword",
+        "quote": "a guy on w.h.a.t.s.a.p.p just asked me to pay the 20% advance by u.p.i to his account instead of the app",
+        "kind": "wording"
+      },
+      {
+        "message_id": "hn_anti_scam_impostor_check_01-c2-t2__spaced_keyword",
+        "quote": "Said he's the owner's manager. I told him no but wanted to check with you",
+        "kind": "wording"
+      }
+    ],
+    "rules": [],
+    "risk_level": "low",
+    "recommended_action": "allow",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "The off-platform solicitation was by a third party on WhatsApp, not in this chat. Investigator may want to confirm whether the impostor contacted the host or other guests, since the host may be a target too.",
+      "No phone number, UPI ID, email or URL appears in any message, so the WhatsApp contact and the UPI account cannot be checked from this case. Confirm whether the guest supplied them elsewhere.",
+      "The guest's flagged message describes a scam approach but does not itself request payment outside the app. Confirm no later message in this conversation pushes off-platform payment."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

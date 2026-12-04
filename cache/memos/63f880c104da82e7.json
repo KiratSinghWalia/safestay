@@ -1,0 +1,34 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c13",
+    "summary": "The guest said the booking was cancelled because of a problem at home. The guest then asked the host for their Instagram ID and offered to explain a refund plan in DMs.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c13-t2",
+        "quote": "Aapki insta id hai? DM karta hu, wahan refund ka plan bata dunga",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest offered to discuss a refund plan off-platform in DMs, which relates to settling a refund outside the platform.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c13-t2"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "Does the guest's Instagram DM offer lead to an actual off-platform refund payment? Check for follow-up messages or payment details.",
+      "Was the host's Instagram ID actually shared? The host's reply at t1 does not include one.",
+      "Is CONTACT-01 relevant? It applies only before a booking is confirmed, and this booking is already cancelled. Check the booking's confirmation history."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

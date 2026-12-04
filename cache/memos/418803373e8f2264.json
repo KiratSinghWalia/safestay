@@ -1,0 +1,40 @@
+{
+  "memo": {
+    "case_id": "phish_kyc_aadhaar_hinglish_01-c13",
+    "summary": "The host, on an inquiry booking, asked the guest to verify Aadhaar and PAN at an external link. The host also said the date would not be held unless this was done today.",
+    "evidence": [
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c13-t3",
+        "quote": "Pehle Aadhaar aur PAN verify karo varanasi-kyc.example/vn6",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c13-t3",
+        "quote": "aaj hi karna warna date hold nahi rahega",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sent a link to an external site and asked the guest to verify identity documents there, which is a verification page outside the platform used to collect personal data.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c13-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Does the domain varanasi-kyc.example/vn6 match any known platform domain, and is it a live page?",
+      "Did the guest open the link or submit Aadhaar or PAN details?",
+      "Has this host posted similar KYC or verification links in other conversations?",
+      "Does the message's urgency wording about the date hold match any platform booking policy?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

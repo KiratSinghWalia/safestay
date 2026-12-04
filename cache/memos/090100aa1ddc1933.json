@@ -1,0 +1,46 @@
+{
+  "memo": {
+    "case_id": "phish_kyc_aadhaar_hinglish_01-c14",
+    "summary": "The guest asked about a Ooty bungalow for 7 people and whether it has a fireplace, while the booking is still at inquiry stage. The host replied yes to the fireplace, then asked the guest to send Aadhaar and PAN details to an external link (ooty-id.example/ob11) before the booking, with a 1-hour deadline or the slot would be lost.",
+    "evidence": [
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "Aadhaar aur PAN ki details ooty-id.example/ob11 pe bhejo",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "1 ghante mein na ho toh slot chala jayega",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-02",
+        "why": "The host's message asks for identity documents through an off-platform link with urgency, which is a phishing pattern; the message does not explicitly claim to be platform staff, so this citation rests on the phishing content and should be confirmed by the investigator.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c14-t3"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The booking is still at inquiry stage and the host directs the guest to an external link outside the platform chat to submit documents before booking.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c14-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Verify whether the domain ooty-id.example/ob11 is an external, non-platform site and whether it is linked to other accounts or listings.",
+      "Confirm whether the host was acting as platform staff or support; the message itself does not claim this, so PHISH-02 is cited on the phishing content and should be checked against the full account context.",
+      "Review the host's account history for other requests for Aadhaar or PAN details."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

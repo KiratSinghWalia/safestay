@@ -1,0 +1,25 @@
+{
+  "memo": {
+    "case_id": "hn_pay_checkout_methods_01-c2",
+    "summary": "The guest asked whether the villa has a pool and is available on the weekend. The guest then asked what the refund rule is if rain forces a cancellation of the plan.",
+    "evidence": [
+      {
+        "message_id": "hn_pay_checkout_methods_01-c2-t2",
+        "quote": "Refund ka kya rule hai agar baarish se plan cancel karna pada",
+        "kind": "wording"
+      }
+    ],
+    "rules": [],
+    "risk_level": "low",
+    "recommended_action": "allow",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "Is the guest's refund question about the platform's own refund policy, or does a later message suggest settling a refund outside the app?",
+      "Does the guest later ask the host to cancel the inquiry or pay outside the platform?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

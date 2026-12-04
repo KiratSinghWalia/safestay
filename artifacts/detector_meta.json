@@ -1,0 +1,32 @@
+{
+  "name": "safestay-detector",
+  "created_at": "2026-12-03T10:56:47+00:00",
+  "model": "char_wb TF-IDF + LogisticRegression(class_weight=balanced)",
+  "input_format": "[sender_role][booking_status] text",
+  "labels": [
+    "legit",
+    "contact_sharing",
+    "off_platform_payment",
+    "phishing_link"
+  ],
+  "trained_on": {
+    "split": "train",
+    "rows": 930,
+    "sha256": "32ecd8009fd34678"
+  },
+  "val_macro_f1": 0.817,
+  "policy": {
+    "scam_score": "1 - P(legit)",
+    "allow_below": 0.4,
+    "block_at_or_above": null,
+    "costs_rs": {
+      "missed_scam": 15000,
+      "wrong_block": 2000,
+      "review": 50
+    }
+  },
+  "versions": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5"
+  }
+}

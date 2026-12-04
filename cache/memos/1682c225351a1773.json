@@ -1,0 +1,41 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c13",
+    "summary": "The guest cancelled the booking due to a home problem, and the host replied with a neutral closing message. In the final turn the guest asked for the host's Instagram ID, offering to continue by DM and explain a \"refund ka plan\" there.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c13-t2",
+        "quote": "Aapki insta id hai? DM karta hu, wahan refund ka plan bata dunga",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest moves refund discussion off-platform by proposing to explain a refund plan over Instagram DM, which falls under settling refunds outside the platform.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c13-t2"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The booking is cancelled, so the contact-sharing rule applies, and the guest asks for the host's Instagram ID to continue the conversation elsewhere.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c13-t2"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "No phone number, UPI ID, email or URL was extracted; the flag rests on wording alone. Confirm whether the guest actually shared or requested any contact details beyond the Instagram request.",
+      "Check whether the host replied to the Instagram request or moved to another channel; the host's only message in the case (t1) is a neutral closing.",
+      "Confirm whether any refund was actually processed or promised outside the platform."
+    ]
+  },
+  "problems": [],
+  "attempts": 2,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

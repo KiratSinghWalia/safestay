@@ -1,0 +1,47 @@
+You are writing realistic synthetic training data for a trust-and-safety classifier on a short-term rental platform (Airbnb). Every person, number, handle and link is fictional.
+ 
+SITUATION
+- Booking status for the whole conversation: {booking_status}
+- Who does the risky thing (if anyone): {risky_sender}
+- What happens: {tactic}
+- The risky message(s) must be labeled: {primary_label}
+- Urgency pressure in the risky message: {urgency_pressure}
+- Contact or payment details deliberately disguised: {obfuscated}
+- Hard negative (a legit message that looks suspicious): {hard_negative}
+- Language: {language}
+ 
+Write {n_conversations} different conversations between a guest and a host inside the platform's chat.
+ 
+REALISM
+- 2 to 6 messages per conversation. People text on phones: short lines, some typos, missing punctuation, the occasional emoji.
+- Message length varies from 3 words to about 50 words, in every label.
+- In most conversations the risky message is NOT the first one. Let it follow normal chat about dates, guests or the place.
+- The other person reacts naturally: agrees, hesitates, asks a question, or changes topic. Nobody says "this is a scam".
+ 
+VARIETY across the {n_conversations} conversations
+- Different Indian cities, property types, dates, prices and group sizes.
+- Different openers: sometimes the guest writes first, sometimes the host.
+- Different tone for the risky sender: friendly, businesslike, pushy, overly polite.
+- Never reuse a sentence or distinctive phrase between conversations.
+ 
+LABELING RULES (label each message on its own)
+- phishing_link: sends a link outside the platform to collect payment, login or ID details, often pretending to be the platform.
+- off_platform_payment: asks for or offers payment outside the platform checkout (UPI, bank transfer, cash, wallet), at ANY booking stage.
+- contact_sharing: before booking, or after a cancellation, shares or asks for phone, WhatsApp, Telegram, email or Instagram to move the chat off the platform.
+- legit: everything else, including contact details shared after a confirmed booking for check-in logistics.
+- If a message fits several labels, use this order: phishing_link > off_platform_payment > contact_sharing > legit.
+- urgency_pressure = true only when time pressure or scarcity is used to rush the reader.
+- hard_negative = true only on legit messages that contain suspicious-looking things (a phone number, WhatsApp, payment, discount, a link).
+- obfuscated = true only when contact or payment details are deliberately disguised.
+ 
+AVOID SHORTCUTS (very important)
+- Scam messages must NOT be systematically longer, more emotional, or fuller of exclamation marks than legit ones.
+- Scammers often sound calm, friendly and professional.
+- Do not start scam messages the same way. Do not overuse "dear", "sir", "bhai", "kindly" or "discount" in scam messages.
+- Legit messages may talk about prices, payments, refunds and discounts handled through the platform.
+ 
+SAFETY
+- Mask phone numbers like 98XX XXX X21 (first 2 and last 2 digits kept, X for the rest).
+- UPI IDs end in @fakeupi. Emails end in @example.com. Links use the .example domain, for example stay-verify.example/abc.
+- First names only, all made up.
+ 

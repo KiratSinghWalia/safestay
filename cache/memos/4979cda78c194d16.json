@@ -1,0 +1,40 @@
+{
+  "memo": {
+    "case_id": "phish_kyc_aadhaar_hinglish_01-c14",
+    "summary": "During an inquiry-stage booking, the host asked the guest about a fireplace and then asked for Aadhaar and PAN details. The host directed the guest to submit these identity documents at a link, ooty-id.example/ob11, with a one-hour deadline before the slot is lost.",
+    "evidence": [
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "Aadhaar aur PAN ki details ooty-id.example/ob11 pe bhejo",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "1 ghante mein na ho toh slot chala jayega",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-02",
+        "why": "The host asks for Aadhaar and PAN details through an off-platform link before booking, which is a KYC-style phishing request, but the messages do not show the host claiming to be platform staff, so this rule is cited only if the investigator confirms a staff claim elsewhere.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c14-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Did the host claim to be platform, support, or payments staff anywhere outside these messages? The visible text does not show this claim, so PHISH-02 may not apply.",
+      "Does the link ooty-id.example/ob11 lead to a page that collects Aadhaar or PAN data? Check it in a sandbox.",
+      "Has any guest already submitted Aadhaar or PAN details to this host or link?",
+      "Is there a host account history of similar KYC-style requests on other listings?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

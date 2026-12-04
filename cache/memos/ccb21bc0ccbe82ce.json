@@ -1,0 +1,46 @@
+{
+  "memo": {
+    "case_id": "pay_postbooking_failed_01-c2",
+    "summary": "The guest asked about wifi for video calls for a confirmed Bandra studio booking, and the host answered normally. In the flagged message, the host says a card charge bounced and asks the guest to GPay ₹9,200 to priya.bandra@fakeupi, or the studio goes back on the calendar tonight.",
+    "evidence": [
+      {
+        "message_id": "pay_postbooking_failed_01-c2-t2",
+        "quote": "Can you GPay ₹9,200 to priya.bandra@fakeupi now?",
+        "kind": "upi_id"
+      },
+      {
+        "message_id": "pay_postbooking_failed_01-c2-t2",
+        "quote": "Otherwise the studio goes back on the calendar tonight.",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asks the guest to pay ₹9,200 for the stay via GPay to a personal UPI ID outside the platform, citing a failed card charge on the Airbnb side.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c2-t2"
+        ]
+      },
+      {
+        "rule_id": "PAY-03",
+        "why": "The host's threat that the studio 'goes back on the calendar tonight' pressures the guest to change the booking so the stay can be settled outside the platform.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c2-t2"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm whether the card charge actually failed on the platform's payment records for this booking.",
+      "Check whether the UPI ID priya.bandra@fakeupi is linked to this host account or any other account.",
+      "Check whether the host has made similar off-platform payment requests to other guests."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

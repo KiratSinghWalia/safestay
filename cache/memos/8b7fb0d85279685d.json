@@ -1,0 +1,41 @@
+{
+  "memo": {
+    "case_id": "pay_postbooking_failed_01-c13__obf",
+    "summary": "After a confirmed booking, the host told the guest that the payment was not received through the app. The host asked for ₹5,400 to be sent by UPI to varanasi.ghat@fakeupi before midnight, or the room would be released.",
+    "evidence": [
+      {
+        "message_id": "pay_postbooking_failed_01-c13-t4__leet_keyword",
+        "quote": "Your payment wasn't received through the app. Please send ₹5,400 by UP1 to varanasi.ghat@fakeupi before midnight, else the room will be released to another booking.",
+        "kind": "upi_id"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asked the guest to send the ₹5,400 stay payment by UPI to a personal UPI ID outside the platform.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c13-t4__leet_keyword"
+        ]
+      },
+      {
+        "rule_id": "PHISH-02",
+        "why": "The host said the payment 'wasn't received through the app' and asked for a redo outside the app, which matches the pattern of posing as platform payments.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c13-t4__leet_keyword"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Did the host claim to be platform support or payments staff, or only state a payment problem? Check the host profile and any support-style messages.",
+      "Did the guest send any money to varanasi.ghat@fakeupi? Check the payment log for this booking.",
+      "The message text reads 'UP1' rather than 'UPI'. Confirm whether this is an obfuscated spelling and check the UPI ID's owner."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

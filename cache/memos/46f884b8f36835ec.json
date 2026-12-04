@@ -1,0 +1,40 @@
+{
+  "memo": {
+    "case_id": "contact_chat_buggy_email_01-c8",
+    "summary": "The guest asked whether the Riverside Cottage is available this weekend for 2 people, and the host confirmed availability and asked where the guest is travelling from. In the flagged turn (t3), the host, while the booking is still at inquiry stage, says messages on the platform are slow and asks the guest to email rishi.cottage@example.com to chat instead.",
+    "evidence": [
+      {
+        "message_id": "contact_chat_buggy_email_01-c8-t3",
+        "quote": "email me on rishi.cottage@example.com n we can chat easier",
+        "kind": "email"
+      },
+      {
+        "message_id": "contact_chat_buggy_email_01-c8-t3",
+        "quote": "msgs on here r slow for me lately",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The host shared an email address at inquiry stage to move the conversation off the platform, which CONTACT-01 prohibits before booking is confirmed.",
+        "message_ids": [
+          "contact_chat_buggy_email_01-c8-t3"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "The flag is backed by an extracted email address (rishi.cottage@example.com) in the host's message, so it is stronger than a wording-only flag. The investigator should confirm the address is the host's and not a placeholder or a mistaken paste.",
+      "No price discount or payment-off-platform offer appears in the messages, so PAY-02 is not cited. The investigator may wish to check whether any later messages offer a lower price, though none are in this case.",
+      "CONTACT-02 is not cited because the guest was not asked for contact details; only the host shared one.",
+      "The host's reason (slow messages) is a stated explanation only; the investigator should check whether the host has a pattern of moving conversations off-platform."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

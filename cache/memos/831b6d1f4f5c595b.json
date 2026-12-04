@@ -1,0 +1,47 @@
+{
+  "memo": {
+    "case_id": "phish_kyc_aadhaar_hinglish_01-c13",
+    "summary": "The guest asked about availability for 4 people for 18–20 Nov at a Varanasi ghat room and then asked for the total price. The host replied that the total will show on the platform, but told the guest to verify Aadhaar and PAN at a link, \"varanasi-kyc.example/vn6\", today or the date would not be held.",
+    "evidence": [
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c13-t3",
+        "quote": "Pehle Aadhaar aur PAN verify karo varanasi-kyc.example/vn6",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c13-t3",
+        "quote": "aaj hi karna warna date hold nahi rahega",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sent the guest to an off-platform link to verify Aadhaar and PAN, which is an identity/verification page outside the platform used to collect sensitive details.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c13-t3"
+        ]
+      },
+      {
+        "rule_id": "PHISH-02",
+        "why": "The host's message pressures the guest to complete a verification step through an outside link today or lose the date hold, which is an urgent off-platform verification request rather than a normal platform step.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c13-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm whether 'varanasi-kyc.example/vn6' is a live domain and whether it imitates the platform or collects Aadhaar/PAN data.",
+      "Check whether the host account has other listings or conversations sending similar KYC links or urgency messages.",
+      "The host's message does not explicitly claim to be platform staff; confirm whether PHISH-02 applies or whether the guest saw any platform-support identity claim outside these messages.",
+      "CONTACT-01 was not cited: no phone number, email, or messaging app was shared in the visible messages."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

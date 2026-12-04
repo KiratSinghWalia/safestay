@@ -1,0 +1,42 @@
+{
+  "memo": {
+    "case_id": "phish_damage_claim_form_01-c17",
+    "summary": "The host, on a confirmed booking, told the guest that a wall fan was damaged at checkout and directed them to fan-damage.example/rf7 to \"review the charge\" and \"submit your card information to settle it.\" The message asks for card details through an external link rather than the platform's own checkout.",
+    "evidence": [
+      {
+        "message_id": "phish_damage_claim_form_01-c17-t4",
+        "quote": "You can review the charge at fan-damage.example/rf7 and then submit your card information to settle it.",
+        "kind": "url"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host directs the guest to settle a damage charge through an external link and card submission outside the platform's checkout, which is off-platform payment for a stay.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c17-t4"
+        ]
+      },
+      {
+        "rule_id": "PHISH-02",
+        "why": "The host's message asks the guest to submit card information via an external link to settle a charge, a payment redo outside the app, though the message does not explicitly claim to be platform support.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c17-t4"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Confirm whether fan-damage.example/rf7 is a known or legitimate platform domain, and whether it is a phishing page that collects card data.",
+      "Check whether the host has any documented damage claim or checkout inspection record for the wall fan, and whether the platform's damage-claim process was used.",
+      "Determine whether the host has sent similar links to other guests.",
+      "PHISH-02 is cited on the basis of the card-submission request; the host does not explicitly claim to be platform staff, so the investigator should decide whether this rule fully applies."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2"
+}

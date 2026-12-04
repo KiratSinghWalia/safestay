@@ -1,0 +1,138 @@
+
+version: 0.3
+rules:
+  # ---------- payments ----------
+  - id: PAY-01
+    kind: violation
+    check: "The sender asks for, offers, or agrees to send or receive money for the stay outside the platform."   # behavior that breaks the rule (used by the fact-checker)
+    title: Payments must stay on the platform
+    category: off_platform_payment
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      Guests and hosts may not ask for, send, or accept money for a stay outside
+      the platform. This covers the booking price, extra fees, deposits, and
+      refunds, including offers to settle a refund directly by bank transfer,
+      UPI, or cash. It applies before, during, and after a booking.
+    source_url: https://www.airbnb.com/help/article/2799
+
+  - id: PAY-02
+    kind: violation
+    check: "The sender offers or asks for a lower price in exchange for booking or paying outside the platform."   # behavior that breaks the rule (used by the fact-checker)
+    title: No discounts for booking outside the platform
+    category: off_platform_payment
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      Offering or asking for a lower price in exchange for booking or paying
+      directly, outside the platform, is not allowed. "Cheaper if you pay me
+      directly" is a common opening for this scam.
+    source_url: https://www.airbnb.com/help/article/2799
+
+  - id: PAY-03
+    kind: violation
+    check: "The sender asks the other person to cancel or change a booking so it can be arranged outside the platform."   # behavior that breaks the rule (used by the fact-checker)
+    title: No cancelling to rebook outside the platform
+    category: off_platform_payment
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      Asking the other person to cancel an existing booking, or to extend a stay,
+      so it can be arranged and paid for outside the platform is not allowed.
+      Changes to a booking must go through the platform.
+    source_url: https://www.airbnb.com/help/article/2799
+
+  # ---------- contact details ----------
+  - id: CONTACT-01
+    kind: violation
+    check: "The sender shares their own phone number, email, or social media or messaging handle to continue the conversation elsewhere."   # behavior that breaks the rule (used by the fact-checker)
+    title: No sharing contact details or off-platform chat before booking
+    category: contact_sharing
+    stages: [inquiry, cancelled]
+    text: >
+      Until a booking is confirmed, guests and hosts must keep their conversation
+      on the platform. Sharing a phone number, email, or messaging app (for
+      example WhatsApp) to continue the conversation elsewhere is not allowed at
+      this stage.
+    source_url: https://www.airbnb.com/help/article/209
+
+  - id: CONTACT-02
+    kind: violation
+    check: "The sender asks the other person for their phone number, email, or social media or messaging handle."   # behavior that breaks the rule (used by the fact-checker)
+    title: No asking for the other person's contact details before booking
+    category: contact_sharing
+    stages: [inquiry, cancelled]
+    text: >
+      Before a booking is confirmed, asking the other person for their phone
+      number, email, or messaging handle is also not allowed, even when no
+      number or address appears in the message itself.
+    source_url: https://www.airbnb.com/help/article/209
+
+  # ---------- phishing ----------
+  - id: PHISH-01
+    kind: violation
+    check: "The sender gives a link and asks the other person to log in, verify an account or identity, or enter card or bank details there."   # behavior that breaks the rule (used by the fact-checker)
+    title: No links to fake login or payment pages
+    category: phishing_link
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      Messages must not send people to websites that imitate the platform or ask
+      them to log in, verify an account, or enter payment details outside the
+      platform. Such links are used to steal passwords and card or bank details.
+    source_url: https://www.airbnb.co.in/help/article/971
+
+  - id: PHISH-02
+    kind: violation
+    check: "The sender claims to be from the platform's support, payments, or security team."   # behavior that breaks the rule (used by the fact-checker)
+    title: No pretending to be platform staff or support
+    category: phishing_link
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      A guest or host must not claim to be from the platform's support or
+      payments team, for example saying a payment "failed" and must be redone
+      through a link or outside the app. Real support does not ask for this
+      inside a guest-host chat.
+    source_url: https://www.airbnb.com/help/article/1519
+
+  # ---------- allowed (to avoid false alarms) ----------
+  - id: ALLOW-01
+    kind: allowed
+    title: Talking about paying inside the app is fine
+    category: legit
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      Questions or answers about paying through the platform's own checkout, such
+      as card checks, payment methods offered in the app, or refunds handled by
+      the platform, are normal and are not a policy violation.
+    source_url: https://www.airbnb.com/help/article/209
+
+  - id: ALLOW-02
+    kind: allowed
+    title: Warnings and refusals are not scams
+    category: legit
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      A message that warns about scams, refuses to pay outside the platform, or
+      says it will keep everything on the platform is not a violation, even
+      though it mentions payments, numbers, or links.
+    source_url: https://www.airbnb.com/help/article/3017
+
+  - id: ALLOW-03
+    kind: allowed
+    title: Check-in contact details after a confirmed booking are fine
+    category: legit
+    stages: [confirmed]
+    text: >
+      Once a booking is confirmed, sharing a phone number or other contact
+      details for check-in, arrival, or building access is normal and allowed.
+    source_url: https://news.airbnb.com/what-were-doing-to-prevent-fake-listing-scams/
+
+  # ---------- process (SafeStay's own rule) ----------
+  - id: REVIEW-01
+    kind: process
+    title: A human decides; the copilot never blocks
+    category: any
+    stages: [inquiry, confirmed, cancelled, unknown]
+    text: >
+      The copilot only recommends allow or review. A human investigator makes
+      the final decision. A flag backed by extracted evidence (phone, UPI ID,
+      email, link) is stronger than a flag based on wording alone, and the memo
+      must say which one it is.
+    source_url: internal://safestay/ch2-policy-decision

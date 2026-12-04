@@ -1,0 +1,30 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c1",
+    "summary": "The guest said their group booking of 6 was cancelled and, in the flagged message, asked whether the host's WhatsApp number could be shared so the refund could be taken directly. The host had only confirmed the cancellation and asked how to help. No phone number, UPI ID, email or link appears in any message; the request is wording-based only.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c1-t2",
+        "quote": "Haveli ka WhatsApp number mil sakta hai? Refund seedha le lete",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest proposes settling the refund directly ('Refund seedha le lete') instead of through the platform, which the rule covers even after cancellation.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c1-t2"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": []
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1"
+}

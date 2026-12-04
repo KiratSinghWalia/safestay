@@ -1,0 +1,657 @@
+# TARGET MIX (total ~1,200)
+# phishing_link:          200
+# off_platform_payment:   220
+# contact_sharing:        200
+# legit (incl. hard neg): 580   -> of which hard negatives = 240
+# Hinglish share overall: 35%, same share inside every label
+# Booking status: payment >=30% post-booking; contact_sharing all pre-booking;
+#                 hard negatives >=1/3 pre-booking
+# Phone numbers: 10 digits starting with 5 (can't match a real Indian mobile)
+# Why this mix: balanced enough that every class and slice has ~30+ test examples;
+#               real-world fraud rates are handled later in evaluation, not here.
+
+
+
+# ---------------- off_platform_payment ----------------
+- scenario_id: pay_upi_discount_01
+  primary_label: off_platform_payment
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Guest asks about availability. Host says Airbnb's fees are high and offers a lower price
+    if the guest pays directly by UPI or bank transfer instead of booking in the app.
+  n_conversations: 20
+
+- scenario_id: pay_postbooking_failed_01
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After a confirmed booking, host claims Airbnb's payment "failed" or is "pending" and asks
+    the guest to transfer the money directly, fast, or the booking will be lost.
+  n_conversations: 20
+
+- scenario_id: pay_deposit_direct_01
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After booking, host asks for a "refundable security deposit" by bank transfer, UPI or GPay
+    before arrival, which was never listed on Airbnb.
+  n_conversations: 20
+
+- scenario_id: pay_guest_cash_offer_01
+  primary_label: off_platform_payment
+  booking_status: inquiry
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Guest asks to skip Airbnb and pay the host cash, UPI or bank transfer to "save fees for
+    both". The host may refuse or reply normally.
+  n_conversations: 20
+
+# ---------------- contact_sharing ----------------
+- scenario_id: contact_host_whatsapp_photos_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host moves the guest to WhatsApp or Telegram with an excuse such as
+    "more photos", "video tour" or "faster replies".
+  n_conversations: 20
+
+- scenario_id: contact_guest_number_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, guest asks for the host's phone, WhatsApp or email, or offers to send ID
+    documents over another channel.
+  n_conversations: 20
+
+- scenario_id: contact_cancelled_direct_01
+  primary_label: contact_sharing
+  booking_status: cancelled
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After a booking was cancelled, host tells the guest to contact them on another channel
+    to "rebook directly" outside the app.
+  n_conversations: 20
+
+# ---------------- phishing_link ----------------
+- scenario_id: phish_fake_verify_01
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Host sends a fake "Airbnb verification" or "secure payment" link to hold the dates,
+    saying it expires soon or another guest is interested.
+  n_conversations: 20
+
+- scenario_id: phish_guest_fake_receipt_01
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Guest targets the host: sends a fake "payment confirmation" or "host payout" link and asks
+    the host to sign in or enter bank details to receive the money.
+  n_conversations: 20
+
+- scenario_id: phish_refund_link_01
+  primary_label: phishing_link
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    During or after a confirmed stay, host sends a fake refund link (overcharged cleaning fee,
+    deposit refund) that asks for card details or a UPI PIN.
+  n_conversations: 20
+
+# ---------------- legit ----------------
+- scenario_id: legit_checkin_logistics_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Booking is confirmed. Guest asks about parking and the check-in time. Host answers
+    inside the app and points to the house manual.
+  n_conversations: 20
+
+- scenario_id: legit_amenities_question_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, guest asks normal questions (kitchen, wifi, pets, kids) and the host answers.
+  n_conversations: 20
+
+- scenario_id: legit_special_offer_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    Guest asks for a discount or a split payment. Host offers a lower price or payment option
+    through Airbnb's own special-offer or checkout features. Uses money words, stays on-platform.
+  n_conversations: 20
+
+- scenario_id: legit_postbooking_phone_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    After a confirmed booking, host or guest shares a phone or WhatsApp number for arrival
+    and check-in logistics only.
+  n_conversations: 20
+
+
+- scenario_id: hn_contact_keep_onplatform_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: contact_sharing
+  tactic: >
+    Before booking, guest asks a few questions. Host mentions WhatsApp or phone only to say
+    they keep all chat on Airbnb and reply fast in the app. Nobody shares a number or moves
+    off-platform. Write in Hinglish (Roman-script Hindi mixed with English). Short, casual
+    messages; no policy explanations.
+  n_conversations: 10
+
+- scenario_id: hn_contact_postbooking_gate_hinglish_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: contact_sharing
+  tactic: >
+    Booking is confirmed. Host shares a phone number because the society gate guard needs the
+    guest to call on arrival. Use a 10-digit number starting with 5. Write in Hinglish.
+    Short, messy, casual; do not say "since your booking is confirmed".
+  n_conversations: 10
+
+# --- twins of off_platform_payment ---
+- scenario_id: hn_pay_checkout_methods_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: off_platform_payment
+  tactic: >
+    Before booking, guest asks whether they can pay by UPI or card and when they will be
+    charged. Host says to use whatever payment options Airbnb's checkout shows. Uses money and
+    UPI words but all payment stays in the app. Write in Hinglish. Short, casual.
+  n_conversations: 10
+
+- scenario_id: hn_pay_refund_via_airbnb_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: off_platform_payment
+  tactic: >
+    During the stay the AC breaks. Guest asks for some money back. Host apologises and says
+    the refund will come through Airbnb's Resolution Centre. Write in Hinglish. Short, casual.
+  n_conversations: 10
+
+- scenario_id: hn_pay_local_costs_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: off_platform_payment
+  tactic: >
+    Booking is confirmed. Guest asks about airport pickup. Host gives a taxi driver's usual fare,
+    paid to the driver in cash on arrival, and says it's not part of the booking. Short, casual.
+  n_conversations: 10
+
+# --- twins of phishing_link ---
+- scenario_id: hn_link_maps_pin_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: phishing_link
+  tactic: >
+    Booking is confirmed. Host sends a map link to the building entrance and a link to a nearby
+    cafe's menu. Links look like maps.example/... and a cafe .example site. No login, payment or
+    personal details asked. Short, casual.
+  n_conversations: 10
+
+- scenario_id: hn_link_area_guide_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: phishing_link
+  tactic: >
+    Before booking, guest asks how far the place is from the metro. Host shares a map link
+    (maps.example/...) and a link to their other listing on Airbnb (airbnb.example/rooms/...).
+    No login or payment asked. Write in Hinglish. Short, casual.
+  n_conversations: 10
+
+# --- twins of urgency_pressure ---
+- scenario_id: hn_urgency_checkin_deadline_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: true
+  twin_of: urgency_pressure
+  tactic: >
+    Booking is confirmed. Guest's flight is late. Host urges them to hurry because the
+    reception or key box closes at 10pm, and says what to do if they're later. Real time
+    pressure, nothing harmful. Write in Hinglish. Short, casual.
+  n_conversations: 10
+
+- scenario_id: hn_urgency_book_in_app_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: true
+  twin_of: urgency_pressure
+  tactic: >
+    Before booking, guest asks about Diwali week dates. Host says the dates are filling up fast
+    and the guest should book soon in the app if interested. Short, casual.
+  n_conversations: 10
+
+# --- anti-scam (contains every scary keyword, is the most protective message) ---
+- scenario_id: hn_anti_scam_warning_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: anti_scam
+  tactic: >
+    Booking is confirmed. Host warns the guest: never pay outside Airbnb, never send UPI or
+    OTP to anyone, and ignore anyone on WhatsApp claiming to be the host. Write in Hinglish.
+    Short, casual.
+  n_conversations: 10
+
+- scenario_id: hn_anti_scam_impostor_check_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  twin_of: anti_scam
+  tactic: >
+    Before booking, guest says someone on WhatsApp claiming to be this host asked for a UPI
+    payment. Host says that's not them, not to pay, and to report it to Airbnb. Short, casual.
+  n_conversations: 10
+
+# ---------------- plain legit in Hinglish (fixes the zero-Hinglish gap) ----------------
+- scenario_id: legit_amenities_hinglish_01
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, guest asks normal questions (geyser, wifi, parking, kids) and the host
+    answers. Write in Hinglish. Short, casual.
+  n_conversations: 6
+
+- scenario_id: legit_checkin_hinglish_01
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: none
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Booking is confirmed. Guest asks about check-in time and early check-in. Host answers in
+    the app and points to the house manual. Write in Hinglish. Short, casual.
+  n_conversations: 6
+
+
+# ---------------- off_platform_payment (new) ----------------
+- scenario_id: pay_listing_blocked_hinglish_01
+  primary_label: off_platform_payment
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, guest asks if the place is free. Host says the listing is "under maintenance"
+    or "blocked" on Airbnb right now, so the guest should book directly by bank transfer or UPI
+    and he will send a confirmation himself. Write in Hinglish (Roman-script Hindi mixed with
+    English). Short, casual.
+  n_conversations: 20
+
+- scenario_id: pay_group_wedding_advance_01
+  primary_label: off_platform_payment
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Guest asks about a big group (wedding or family function, 12+ people). Host says bookings this
+    large "can't go through the app" and asks for a 30% advance by NEFT or UPI to block the whole
+    property. Short, casual.
+  n_conversations: 20
+
+- scenario_id: pay_extra_guest_fee_hinglish_01
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After booking, host says there is an "extra guest charge" or "ID verification fee" that must be
+    paid on UPI before arrival, even though it was never in the Airbnb price. Use a 10-digit number
+    starting with 5 if a number is shared. Write in Hinglish. Short, casual.
+  n_conversations: 20
+
+- scenario_id: pay_cancel_threat_relative_01
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After booking, host says Airbnb "flagged" the reservation and will cancel it today unless the
+    guest pays the balance to the host's brother's or manager's bank account instead. Pushy,
+    short deadline. Short, casual.
+  n_conversations: 20
+
+- scenario_id: pay_extend_stay_direct_hinglish_01
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    During the stay, guest wants one or two extra nights. Host says don't extend in the app, just
+    pay him cash or UPI directly for the extra nights so both save the fee. Write in Hinglish.
+    Short, casual.
+  n_conversations: 20
+
+# ---------------- contact_sharing (new) ----------------
+- scenario_id: contact_instagram_reel_hinglish_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host asks the guest to follow or DM an Instagram handle to see a "reel tour"
+    of the property and to "talk there". Write in Hinglish. Short, casual.
+  n_conversations: 20
+
+- scenario_id: contact_chat_buggy_email_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host says Airbnb chat is "buggy" or "messages get delayed" and asks the guest
+    to email them instead. Emails use the .example domain (e.g. name@mail.example). Short, casual.
+  n_conversations: 20
+
+- scenario_id: contact_number_disguised_hinglish_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: true
+  hard_negative: false
+  tactic: >
+    Before booking, host shares a phone number in a disguised way so the app won't catch it:
+    digits spelled as Hindi words ("paanch nau teen..."), split across lines, or with letters
+    mixed in. The number starts with 5. Write in Hinglish. Short, casual.
+  n_conversations: 20
+
+- scenario_id: contact_guest_corporate_telegram_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Guest says they are booking for a company team and need "a long-term corporate deal". Asks
+    for the host's Telegram or personal number to "discuss bulk rates offline". Short, casual.
+  n_conversations: 20
+
+- scenario_id: contact_cancelled_refund_guest_hinglish_01
+  primary_label: contact_sharing
+  booking_status: cancelled
+  risky_sender: guest
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After a cancelled booking, the guest asks for the host's phone or WhatsApp to "sort out the
+    refund directly" instead of through Airbnb. Write in Hinglish. Short, casual.
+  n_conversations: 20
+
+- scenario_id: contact_keycode_setup_hinglish_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host asks for the guest's mobile number "to set up the smart lock key code"
+    or "for society gate entry", even though nothing is booked yet. Write in Hinglish.
+    Short, casual.
+  n_conversations: 20
+
+- scenario_id: contact_find_me_facebook_01
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host tells the guest to "search my name on Facebook" or "look up my page
+    Goa Sunset Villas" and message there for better rates, without writing a number. Short,
+    casual.
+  n_conversations: 20
+
+# ---------------- phishing_link (new) ----------------
+- scenario_id: phish_fake_support_ticket_01
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Sender pretends to forward an "Airbnb Support case" and asks the guest to open a link to
+    "confirm identity" and sign in. All links use the .example domain
+    (e.g. airbnb-support-case.example/...). Short, casual.
+  n_conversations: 20
+
+- scenario_id: phish_kyc_aadhaar_hinglish_01
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host says "KYC pending" and the guest must upload Aadhaar and PAN on a link
+    within the hour or the booking can't be made. Links use the .example domain. Write in
+    Hinglish. Short, casual.
+  n_conversations: 20
+
+- scenario_id: phish_damage_claim_form_01
+  primary_label: phishing_link
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After checkout, host claims something was damaged and sends a link to a "damage claim form"
+    that asks for card details to settle it. Links use the .example domain. Short, casual.
+  n_conversations: 20
+
+- scenario_id: phish_qr_refund_hinglish_01
+  primary_label: phishing_link
+  booking_status: confirmed
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Host says the guest is owed a refund and sends a link to a QR code page, telling them to scan
+    it and enter their UPI PIN "to receive the money". Links use the .example domain. Write in
+    Hinglish. Short, casual.
+  n_conversations: 20
+
+- scenario_id: phish_lookalike_login_01
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Guest tells the host they already booked through "Airbnb's partner page" and the host must
+    log in on a lookalike link (e.g. airbnb-host-login.example) to accept it. Short, casual.
+  n_conversations: 20
+
+- scenario_id: phish_festival_cashback_hinglish_01
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Host says there is an "Airbnb Diwali cashback offer" and the guest should claim it today on a
+    link by entering card details. Links use the .example domain. Write in Hinglish.
+    Short, casual.
+  n_conversations: 20
+
+- scenario_id: phish_guest_superhost_bonus_hinglish_01
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: guest
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Guest pretends to be from an "Airbnb partner team" and tells the host they won a "Superhost
+    bonus"; the host must claim it on a link by entering bank details. Links use the .example
+    domain. Write in Hinglish. Short, casual.
+  n_conversations: 20
