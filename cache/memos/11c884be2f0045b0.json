@@ -1,0 +1,41 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c13",
+    "summary": "The guest said they had to cancel because of a problem at home. In the flagged message, the guest asked the host for their Instagram ID and offered to explain a refund plan over DM.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c13-t2",
+        "quote": "Aapki insta id hai? DM karta hu, wahan refund ka plan bata dunga",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest offers to discuss a refund plan off-platform via Instagram DM, which falls under settling refunds outside the platform.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c13-t2"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-02",
+        "why": "The guest asks the host for their Instagram ID, which is a messaging handle, on a booking that is cancelled.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c13-t2"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "Did the guest or host exchange any phone number, UPI ID, or Instagram handle elsewhere in the conversation? No such detail appears in these three messages.",
+      "Was the booking cancelled before any confirmed stay, and does CONTACT-02 apply at that stage under the platform's policy?",
+      "Did any refund actually get arranged off-platform after this message?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

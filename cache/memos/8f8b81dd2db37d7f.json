@@ -1,0 +1,42 @@
+{
+  "memo": {
+    "case_id": "contact_cancelled_refund_guest_hinglish_01-c4",
+    "summary": "The guest said the cancellation was due to a home emergency. The host said a refund process would be done. The guest then asked for the host's Instagram ID so they could set up the refund over DM.",
+    "evidence": [
+      {
+        "message_id": "contact_cancelled_refund_guest_hinglish_01-c4-t3",
+        "quote": "Aapka insta id bhej do, wahan DM karke refund ka setup kar lenge",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The guest proposed settling the refund off-platform through an Instagram DM, which is an offer to handle a refund outside the platform.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c4-t3"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-02",
+        "why": "The guest asked the host for their Instagram ID, a messaging handle, while the booking is cancelled and not confirmed.",
+        "message_ids": [
+          "contact_cancelled_refund_guest_hinglish_01-c4-t3"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "wording_only",
+    "open_questions": [
+      "No phone number, UPI ID, email, or URL appears in the messages; confirm whether the host shared an Instagram ID elsewhere.",
+      "Check whether the host replied with an Instagram handle or agreed to move the refund off-platform.",
+      "Confirm the booking status was cancelled at the time of the message, as the case metadata states.",
+      "Check whether the guest later attempted a DM or off-platform refund."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

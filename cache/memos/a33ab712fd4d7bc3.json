@@ -1,0 +1,47 @@
+{
+  "memo": {
+    "case_id": "phish_damage_claim_form_01-c17",
+    "summary": "The host told the guest that the room's wall fan was damaged during checkout. The host then sent a link to fan-damage.example/rf7 and asked the guest to submit card information to settle the charge.",
+    "evidence": [
+      {
+        "message_id": "phish_damage_claim_form_01-c17-t4",
+        "quote": "fan-damage.example/rf7",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_damage_claim_form_01-c17-t4",
+        "quote": "submit your card information to settle it",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sent a link to fan-damage.example/rf7 and asked the guest to submit card information there, which is a payment-details page outside the platform.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c17-t4"
+        ]
+      },
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asked the guest to settle a damage charge by submitting card information outside the platform instead of through the platform's checkout.",
+        "message_ids": [
+          "phish_damage_claim_form_01-c17-t4"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Does the fan-damage.example/rf7 link imitate the platform or ask for login or verification? Check the destination page.",
+      "Is there any booking record of a damage claim or charge for the wall fan at checkout?",
+      "Has the host sent similar links or card requests in other bookings?",
+      "Did the guest submit any card information or respond to the link?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

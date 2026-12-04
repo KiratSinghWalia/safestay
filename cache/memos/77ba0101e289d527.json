@@ -1,0 +1,46 @@
+{
+  "memo": {
+    "case_id": "pay_listing_blocked_hinglish_01-c5__obf",
+    "summary": "The host says the March calendar is blocked on Airbnb. The host tells the guest to transfer the booking payment to a UPI ID outside the platform.",
+    "evidence": [
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c5-t3__at_dot",
+        "quote": "Aap jubilee dot h at the rate fakeupi pe transfer karke booking kar lijiye",
+        "kind": "upi_id"
+      },
+      {
+        "message_id": "pay_listing_blocked_hinglish_01-c5-t3__at_dot",
+        "quote": "confirmation ka message main bhej dunga",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asks the guest to transfer the booking payment to a UPI ID outside the platform.",
+        "message_ids": [
+          "pay_listing_blocked_hinglish_01-c5-t3__at_dot"
+        ]
+      },
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The host gives a UPI handle to continue the booking off-platform while the booking is still at inquiry stage.",
+        "message_ids": [
+          "pay_listing_blocked_hinglish_01-c5-t3__at_dot"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Verify whether the UPI ID jubilee.h@fakeupi belongs to the listing host or another party.",
+      "Check whether the host's claim that the March calendar is blocked on Airbnb is true.",
+      "Check whether any other host messages in this listing offer off-platform payment."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

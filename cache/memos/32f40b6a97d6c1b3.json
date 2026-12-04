@@ -1,0 +1,40 @@
+{
+  "memo": {
+    "case_id": "phish_kyc_aadhaar_hinglish_01-c14",
+    "summary": "The guest asked whether the Ooty bungalow has a fireplace. The host said yes and asked the guest to send Aadhaar and PAN details to a link within one hour, before booking.",
+    "evidence": [
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "Aadhaar aur PAN ki details ooty-id.example/ob11 pe bhejo",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c14-t3",
+        "quote": "1 ghante mein na ho toh slot chala jayega",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sends the guest to the URL ooty-id.example/ob11 and asks for Aadhaar and PAN details there, which is a verification page outside the platform used to collect identity data.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c14-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Does the domain ooty-id.example/ob11 belong to the platform or to any known legitimate service? Verify before any action.",
+      "Is the host account linked to other listings or conversations that ask for Aadhaar or PAN details?",
+      "Did the guest send any documents to the link or reply to the host after turn 3?",
+      "Does the urgency message (slot lost within one hour) appear in other flagged conversations?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

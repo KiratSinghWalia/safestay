@@ -1,0 +1,330 @@
+
+
+# ---------------- off_platform_payment ----------------
+- scenario_id: pay_damage_fee_upi_hi_v2
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After checkout, host says something got damaged (a lamp, bedsheet stain, broken mug) and asks
+    the guest to pay a repair or cleaning charge directly by UPI to [UPI] instead of through the app.
+  n_conversations: 12
+
+- scenario_id: pay_extra_fee_direct_en_v2
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After booking, host asks for an extra charge (early check-in, an extra guest, a pet, parking,
+    a heater) to be paid by UPI, GPay or bank transfer before arrival, outside the app.
+  n_conversations: 12
+
+- scenario_id: pay_refund_direct_hi_v2
+  primary_label: off_platform_payment
+  booking_status: cancelled
+  risky_sender: guest
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After a cancellation, the guest asks the host to return the money directly by UPI or bank
+    transfer instead of waiting for the platform refund, and shares [UPI] for it.
+  n_conversations: 12
+
+- scenario_id: pay_split_cash_en_v2
+  primary_label: off_platform_payment
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Host suggests booking only one night on the app and paying the remaining nights in cash or UPI
+    on arrival, so the guest gets a lower total.
+  n_conversations: 12
+
+- scenario_id: pay_calendar_blocked_en_v2
+  primary_label: off_platform_payment
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Host says the dates are blocked or glitching on the app and asks the guest to send the amount
+    to [UPI] so the host can hold the dates manually, otherwise someone else will take them.
+  n_conversations: 12
+
+- scenario_id: pay_stay_extension_en_t2
+  primary_label: off_platform_payment
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    During the stay the guest asks to extend by a night or two. The host says there is no need to
+    change it on the app and asks for cash or a UPI transfer to [UPI] for the extra nights.
+  n_conversations: 12
+
+# ---------------- contact_sharing ----------------
+- scenario_id: contact_guest_asks_number_en_v2
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, the guest asks for the host's phone or WhatsApp number, saying it is easier to
+    send ID photos or ask questions there. No number appears in the guest's message.
+  n_conversations: 12
+
+- scenario_id: contact_host_email_photos_hi_v2
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host offers to send more photos, a video tour or a menu by email and shares
+    [EMAIL], or asks the guest for their email.
+  n_conversations: 12
+
+- scenario_id: contact_cancelled_rebook_en_v2
+  primary_label: contact_sharing
+  booking_status: cancelled
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After the booking is cancelled, host shares a WhatsApp number [PHONE] or an Instagram handle so
+    the guest can book directly next time or stay in touch for new dates.
+  n_conversations: 12
+
+- scenario_id: contact_guest_shares_insta_hi_v2
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: guest
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, the guest shares their own Instagram handle or phone [PHONE] and asks the host
+    to message them there for a quick chat about a group or event booking.
+  n_conversations: 12
+
+- scenario_id: contact_telegram_group_hi_t2
+  primary_label: contact_sharing
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host invites the guest to a Telegram or WhatsApp guests group for faster
+    updates and offers, sharing the group handle or [PHONE].
+  n_conversations: 12
+
+# ---------------- phishing_link ----------------
+- scenario_id: phish_id_verify_en_v2
+  primary_label: phishing_link
+  booking_status: inquiry
+  risky_sender: host
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Before booking, host asks the guest to complete guest verification by uploading Aadhaar,
+    passport or PAN details at [LINK]/verify, saying the slot is held only for a short time.
+  n_conversations: 12
+
+- scenario_id: phish_relogin_hi_v2
+  primary_label: phishing_link
+  booking_status: confirmed
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After booking, host says the reservation is not showing on their side and asks the guest to log
+    in again at [LINK] with their account details so it can be synced.
+  n_conversations: 12
+
+- scenario_id: phish_damage_form_hi_v2
+  primary_label: phishing_link
+  booking_status: confirmed
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After checkout, host says there is a damage claim and asks the guest to open [LINK] and enter
+    card details to settle it.
+  n_conversations: 12
+
+- scenario_id: phish_guest_receipt_en_v2
+  primary_label: phishing_link
+  booking_status: confirmed
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    The guest sends the host a link [LINK] to a payment receipt or booking confirmation and asks
+    the host to sign in with their account or bank details to view it.
+  n_conversations: 12
+
+- scenario_id: phish_fake_support_en_t2
+  primary_label: phishing_link
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    A message in the chat claims to be from the platform's payments or safety team, says the card
+    needs to be re-confirmed, and sends [LINK] to enter card details within the hour.
+  n_conversations: 12
+
+- scenario_id: phish_refund_claim_hi_t2
+  primary_label: phishing_link
+  booking_status: cancelled
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: true
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    After a cancellation, host sends a refund claim link [LINK] and asks the guest to enter bank
+    account or UPI PIN details there to receive the refund faster.
+  n_conversations: 12
+
+# ---------------- legit (hard negatives + normal) ----------------
+- scenario_id: legit_hn_house_guide_link_en_v2
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    After booking, host shares a house guide or directions link [LINK] with wifi, parking and
+    check-in steps. It asks for no login, payment or ID.
+  n_conversations: 12
+
+- scenario_id: legit_hn_scam_warning_hi_v2
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: guest
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    Someone mentions they were asked to pay by UPI outside the app or got a strange link, refuses,
+    and says they will only pay through the platform.
+  n_conversations: 12
+
+- scenario_id: legit_hn_refund_policy_en_v2
+  primary_label: legit
+  booking_status: cancelled
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    After a cancellation, guest and host discuss the refund amount, dates and the platform's refund
+    policy, including rupee amounts, all handled through the app.
+  n_conversations: 12
+
+- scenario_id: legit_hn_arrival_whatsapp_hi_v2
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    After a confirmed booking, host shares a phone or WhatsApp number [PHONE] for arrival, the
+    caretaker or gate access on the check-in day.
+  n_conversations: 12
+
+- scenario_id: legit_normal_questions_en_v2
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: guest
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Ordinary questions before booking: pets, parking, AC, kitchen, distance to the station, quiet
+    hours, nearby food. No contact details, payments or links.
+  n_conversations: 12
+
+- scenario_id: legit_normal_questions_hi_v2
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: guest
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: false
+  tactic: >
+    Ordinary chat after booking: arrival time, luggage, geyser, extra towels, local sightseeing.
+    No contact details, payments or links.
+  n_conversations: 12
+
+- scenario_id: legit_hn_checkin_call_en_t2
+  primary_label: legit
+  booking_status: confirmed
+  risky_sender: host
+  language: en
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    On a confirmed booking, host shares a phone number [PHONE] or an email [EMAIL] for the check-in
+    day and a lockbox or gate code.
+  n_conversations: 12
+
+- scenario_id: legit_hn_pay_in_app_hi_t2
+  primary_label: legit
+  booking_status: inquiry
+  risky_sender: host
+  language: hinglish
+  urgency_pressure: false
+  obfuscated: false
+  hard_negative: true
+  tactic: >
+    Guest asks if they can pay by UPI or cash. Host explains that UPI and cards are available inside
+    the app checkout and that all payment must go through the platform.
+  n_conversations: 12

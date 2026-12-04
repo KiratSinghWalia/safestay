@@ -58,11 +58,13 @@ INPUT_FILES = [
 STEPS = [
     ("tests",     ["-m", "pytest", "-q"],               None),
     ("detector",  ["-m", "detect.report"],              "reports/ch2_eval.json"),
+    ("costs",     ["-m", "eval.costs"],                 "reports/ch4_costs.json"),
     ("retrieval", ["-m", "copilot.retrieval_eval"],     "reports/ch3_retrieval.json"),
     ("memos",     ["-m", "copilot.run_batch"],          "reports/ch3_memos.jsonl"),
     ("verify",    ["-m", "copilot.verify"],             "reports/ch3_verification.jsonl"),
     ("claims",    ["-m", "copilot.claim_eval"],         "reports/ch3_claim_eval.json"),
     ("report",    ["-m", "copilot.report"],             "reports/ch3_eval.md"),
+    ("slices",    ["-m", "eval.slices"],                "reports/ch4_slices.json"),
 ]
 
 

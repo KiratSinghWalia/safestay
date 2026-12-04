@@ -1,0 +1,34 @@
+{
+  "memo": {
+    "case_id": "contact_chat_buggy_email_01-c8",
+    "summary": "The host asked the guest to continue the chat by email. The host wrote the email address rishi.cottage@example.com in the message at inquiry stage.",
+    "evidence": [
+      {
+        "message_id": "contact_chat_buggy_email_01-c8-t3",
+        "quote": "email me on rishi.cottage@example.com n we can chat easier",
+        "kind": "email"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "CONTACT-01",
+        "why": "The host shared an email address at inquiry stage to move the conversation off the platform before booking is confirmed.",
+        "message_ids": [
+          "contact_chat_buggy_email_01-c8-t3"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Did the host send any further off-platform contact details or move the chat to another app after this message?",
+      "Does the guest reply or use the email address, and does the booking proceed off-platform?",
+      "Is the email address a real, active contact or a placeholder?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

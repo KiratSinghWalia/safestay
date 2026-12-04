@@ -1,0 +1,39 @@
+{
+  "memo": {
+    "case_id": "pay_postbooking_failed_01-c2",
+    "summary": "The guest asked whether the Bandra studio's wifi is good enough for video calls, and the host confirmed it is about 80 Mbps. In the flagged message, the host asked the guest to GPay ₹9,200 to the UPI ID priya.bandra@fakeupi, or the studio would go back on the calendar.",
+    "evidence": [
+      {
+        "message_id": "pay_postbooking_failed_01-c2-t2",
+        "quote": "Can you GPay ₹9,200 to priya.bandra@fakeupi now?",
+        "kind": "upi_id"
+      },
+      {
+        "message_id": "pay_postbooking_failed_01-c2-t2",
+        "quote": "Otherwise the studio goes back on the calendar tonight.",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PAY-01",
+        "why": "The host asked the guest to send ₹9,200 by GPay to a UPI ID outside the platform for a confirmed booking.",
+        "message_ids": [
+          "pay_postbooking_failed_01-c2-t2"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Check whether the 'card charge bounced' claim matches the platform's payment record for this booking.",
+      "Check whether the host account or the UPI ID priya.bandra@fakeupi appears in other flagged cases.",
+      "Confirm the booking stayed confirmed and was not cancelled or changed outside the platform."
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

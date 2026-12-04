@@ -1,0 +1,40 @@
+{
+  "memo": {
+    "case_id": "phish_kyc_aadhaar_hinglish_01-c13",
+    "summary": "The host told the guest to verify Aadhaar and PAN at varanasi-kyc.example/vn6 before the date is lost. The guest had only asked for the total price for 4 people in the inquiry stage.",
+    "evidence": [
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c13-t3",
+        "quote": "Pehle Aadhaar aur PAN verify karo varanasi-kyc.example/vn6",
+        "kind": "url"
+      },
+      {
+        "message_id": "phish_kyc_aadhaar_hinglish_01-c13-t3",
+        "quote": "aaj hi karna warna date hold nahi rahega",
+        "kind": "wording"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "PHISH-01",
+        "why": "The host sent the guest to an off-platform verification link and asked for Aadhaar and PAN verification, which is a KYC lure to collect identity documents.",
+        "message_ids": [
+          "phish_kyc_aadhaar_hinglish_01-c13-t3"
+        ]
+      }
+    ],
+    "risk_level": "high",
+    "recommended_action": "review",
+    "confidence_basis": "evidence_found",
+    "open_questions": [
+      "Does the domain varanasi-kyc.example/vn6 belong to the platform, and has it been checked against known phishing domains?",
+      "Has this host sent similar Aadhaar or PAN verification links to other guests?",
+      "Did the guest click the link or submit any documents or details?",
+      "Should the host account be reviewed for the urgency pressure tactic used in the message?"
+    ]
+  },
+  "problems": [],
+  "attempts": 1,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3"
+}

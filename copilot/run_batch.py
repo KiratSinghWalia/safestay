@@ -55,6 +55,14 @@ def main() -> None:
     det = Detector.load()
     rows = load_jsonl(TEST_PATH)
     sample, flagged, missed = pick_flagged(rows, det, args.per_group, args.seed)
+    pinned = Path("data/memo_sample_ids.txt")
+    if pinned.exists():   # fixed evaluation set: same messages for every detector version
+        ids = [l.strip() for l in pinned.read_text().splitlines() if l.strip()]
+        flagged_ids = {r["message_id"] for r in flagged}
+        by_id = {r["message_id"]: r for r in rows}
+        not_flagged = [i for i in ids if i not in flagged_ids]
+        sample = [by_id[i] for i in ids if i in flagged_ids]
+        print(f"pinned sample: {len(ids)} ids, {len(sample)} flagged now; NOT flagged by this detector: {not_flagged or 'none'}")
     missed_scams = sum(r["primary_label"] != "legit" for r in missed)
     print(f"test messages: {len(rows)} | flagged: {len(flagged)} | not flagged: {len(missed)} "
           f"({missed_scams} of them scams the copilot will never see) | sample: {len(sample)}\n")
