@@ -16,7 +16,8 @@ wheels/
 
 # Rebuildable outputs (made by code)
 artifacts/*.joblib
-reports/
+reports/*
+!reports/v2/
 data/cache/
 
 # Chapter 1 intermediates

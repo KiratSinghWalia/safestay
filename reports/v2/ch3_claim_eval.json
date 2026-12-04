@@ -1,0 +1,62 @@
+{
+  "all": {
+    "claims": 55,
+    "false": 11,
+    "flagged": 20,
+    "caught": 8,
+    "missed": 3,
+    "false_alarms": 12,
+    "precision": 0.4,
+    "recall": 0.73,
+    "error_rate_before": 0.2,
+    "unmarked_error_rate_after": 0.05
+  },
+  "summary": {
+    "claims": 35,
+    "false": 1,
+    "flagged": 12,
+    "caught": 1,
+    "missed": 0,
+    "false_alarms": 11,
+    "precision": 0.08,
+    "recall": 1.0,
+    "error_rate_before": 0.03,
+    "unmarked_error_rate_after": 0.0
+  },
+  "rule": {
+    "claims": 20,
+    "false": 10,
+    "flagged": 8,
+    "caught": 7,
+    "missed": 3,
+    "false_alarms": 1,
+    "precision": 0.88,
+    "recall": 0.7,
+    "error_rate_before": 0.5,
+    "unmarked_error_rate_after": 0.15
+  },
+  "en": {
+    "claims": 26,
+    "false": 5,
+    "flagged": 11,
+    "caught": 4,
+    "missed": 1,
+    "false_alarms": 7,
+    "precision": 0.36,
+    "recall": 0.8,
+    "error_rate_before": 0.19,
+    "unmarked_error_rate_after": 0.04
+  },
+  "hinglish": {
+    "claims": 29,
+    "false": 6,
+    "flagged": 9,
+    "caught": 4,
+    "missed": 2,
+    "false_alarms": 5,
+    "precision": 0.44,
+    "recall": 0.67,
+    "error_rate_before": 0.21,
+    "unmarked_error_rate_after": 0.07
+  }
+}
