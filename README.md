@@ -31,4 +31,29 @@ uv run streamlit run app/streamlit_app.py         # demo opens at http://localho
 ```
 The demo runs from saved memos, so it makes no LLM calls and costs nothing. To re-run every measurement: `uv run python -m eval.run_all`.
 
-<!-- Next sections (Lesson 5.2 step 2+): how it works (diagram), results in detail, what I'd do with real data, limitations, next steps, repo map -->
+## How it works
+
+```mermaid
+flowchart LR
+    A["Guest–host message"] --> B["Detector<br/>scam score 0–1"]
+    B -- "below 0.30" --> C["Allow"]
+    B -- "0.30 or above" --> D["Case<br/>conversation so far + evidence"]
+    D --> E["Policy rules<br/>search + detector label"]
+    E --> F["LLM case memo<br/>(Claude, fixed form)"]
+    F --> G{"Checks<br/>format · quotes · hedging"}
+    G -- "fails: retry" --> F
+    G -- "passes" --> H["Fact-check<br/>every sentence"]
+    H --> I["Investigator decides"]
+```
+
+| Stage | What it does | Key design choice |
+|---|---|---|
+| **Detector** | Scores each message with a character-level TF-IDF + logistic regression model that also sees who sent it and the booking stage | A simple, fast model beat a fine-tuned transformer here, which struggled with Hinglish typed in English letters |
+| **Decision rule** | Below 0.30: allow. Otherwise: send to a human | Cut-off chosen from rupee costs (₹15k missed scam vs ₹50 review); **never auto-blocks** |
+| **Case** | Collects the conversation up to the flagged message and any phone, UPI, email or link found | "Evidence found" and "flagged on wording only" are shown as different confidence levels |
+| **Policy rules** | Finds the 3 most relevant of 11 mock rules by keyword search, then adds the rule family the detector points to | Every miss we found came from this step, so it was fixed here (missed rules 4/12 → 0/12) |
+| **LLM memo** | Claude fills a fixed form: summary, quoted evidence, rules and why, risk, recommended action, open questions | Rejected and retried if quotes don't exist, rules weren't retrieved, or a cited rule is hedged ("may not apply") |
+| **Fact-check** | Each sentence is checked against the conversation (an NLI model) and against the rule's plain-language "check" sentence | Unconfirmed summary sentences are shown grey ("not verified") because most were false alarms |
+| **Investigator** | Sees everything in one screen and decides | The copilot recommends; a human decides |
+
+<!-- Next sections (Lesson 5.2 step 3): results in detail, what I'd do with real data, limitations, next steps, repo map -->
