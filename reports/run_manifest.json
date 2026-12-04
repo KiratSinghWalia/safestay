@@ -1,0 +1,98 @@
+{
+  "started_utc": "2026-12-04T12:17:40+00:00",
+  "git_commit": "d1c351d",
+  "git_dirty": true,
+  "python": "3.12.12",
+  "llm_calls_allowed": false,
+  "memo_cache": {
+    "files": 60,
+    "written_this_run": []
+  },
+  "config": {
+    "detector_version": "v1",
+    "flag_threshold": 0.4,
+    "retriever": "bm25+label",
+    "top_k_rules": 3,
+    "llm_model": "claude-haiku-5-5",
+    "prompt_version": "v3",
+    "max_memo_attempts": 3,
+    "nli_model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "nli_threshold": 0.5
+  },
+  "input_sha256": {
+    "data/final/train.jsonl": "58e92ab6735ec2e8",
+    "data/final/val.jsonl": "478b4bffc8a8814e",
+    "data/final/test.jsonl": "bf0bf5fedcd32906",
+    "data/minimal_pairs.jsonl": "3e0bd1ee551760f1",
+    "data/retrieval_eval.jsonl": "c63596f0c78079b4",
+    "data/claim_labels.jsonl": "29af35ef0ba7a800",
+    "data/claim_labels_v2.jsonl": "087432bcfc9566b6",
+    "policy/rules.yml": "91410c75094095b6",
+    "artifacts/detector_meta.json": "3e935c28464992c0"
+  },
+  "steps": [
+    {
+      "step": "tests",
+      "command": "-m pytest -q",
+      "output": null,
+      "output_sha256": null,
+      "seconds": 0.9
+    },
+    {
+      "step": "detector",
+      "command": "-m detect.report",
+      "output": "reports/ch2_eval.json",
+      "output_sha256": "8facb8851ff2bdfd",
+      "seconds": 0.9
+    },
+    {
+      "step": "costs",
+      "command": "-m eval.costs",
+      "output": "reports/ch4_costs.json",
+      "output_sha256": "b3fc606d8a42af66",
+      "seconds": 0.7
+    },
+    {
+      "step": "retrieval",
+      "command": "-m copilot.retrieval_eval",
+      "output": "reports/ch3_retrieval.json",
+      "output_sha256": "d928041b3039e5bc",
+      "seconds": 7.4
+    },
+    {
+      "step": "memos",
+      "command": "-m copilot.run_batch",
+      "output": "reports/ch3_memos.jsonl",
+      "output_sha256": "6e02a7b2ac641dde",
+      "seconds": 0.8
+    },
+    {
+      "step": "verify",
+      "command": "-m copilot.verify",
+      "output": "reports/ch3_verification.jsonl",
+      "output_sha256": "0aa6b4ec943df33f",
+      "seconds": 16.9
+    },
+    {
+      "step": "claims",
+      "command": "-m copilot.claim_eval",
+      "output": "reports/ch3_claim_eval.json",
+      "output_sha256": "5e81b1ceb5126ee0",
+      "seconds": 0.0
+    },
+    {
+      "step": "report",
+      "command": "-m copilot.report",
+      "output": "reports/ch3_eval.md",
+      "output_sha256": "651eea2a6dc5c5a2",
+      "seconds": 0.0
+    },
+    {
+      "step": "slices",
+      "command": "-m eval.slices",
+      "output": "reports/ch4_slices.json",
+      "output_sha256": "87c14cf89ad0949e",
+      "seconds": 1.0
+    }
+  ]
+}

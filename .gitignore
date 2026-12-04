@@ -30,3 +30,10 @@ data/rejected.jsonl
 # regenerated exactly, and the claim labels point at these memo sentences.
 artifacts/encoder/
 artifacts/encoder_v2/
+
+# demo needs these (small; rebuilt exactly by eval.run_all)
+!reports/ch3_memos.jsonl
+!reports/ch3_verification.jsonl
+!reports/ch4_costs.json
+!reports/ch4_slices.md
+!reports/run_manifest.json

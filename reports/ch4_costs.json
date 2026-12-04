@@ -1,0 +1,136 @@
+{
+  "assumptions": {
+    "messages": 10000,
+    "fraud_rate": 0.01,
+    "cost_missed_scam": 15000,
+    "cost_wrong_block": 2000,
+    "cost_review": 50,
+    "minutes_no_memo": 6.0,
+    "minutes_with_memo": 3.0,
+    "llm_cost_per_memo": 1.0,
+    "reviewer_false_block_rate": 0.0
+  },
+  "test_rates": {
+    "threshold": 0.3,
+    "scams": 60,
+    "scams_flagged": 60,
+    "legit": 40,
+    "legit_flagged": 16,
+    "tpr": 1.0,
+    "fpr": 0.4
+  },
+  "used": {
+    "tpr": 1.0,
+    "fpr": 0.4
+  },
+  "by_review_miss_rate": {
+    "0.0": {
+      "no_system": {
+        "queue": 0,
+        "missed_scams": 100.0,
+        "review_hours": 0,
+        "cost_missed": 1500000.0,
+        "cost_review": 0,
+        "cost_wrong_block": 0,
+        "cost_llm": 0,
+        "total": 1500000.0
+      },
+      "detector_only": {
+        "queue": 4060.0,
+        "queue_precision": 0.024630541871921183,
+        "missed_scams": 0.0,
+        "review_hours": 406.0,
+        "cost_missed": 0.0,
+        "cost_review": 203000.0,
+        "cost_wrong_block": 0.0,
+        "cost_llm": 0.0,
+        "total": 203000.0
+      },
+      "detector_plus_copilot": {
+        "queue": 4060.0,
+        "queue_precision": 0.024630541871921183,
+        "missed_scams": 0.0,
+        "review_hours": 203.0,
+        "cost_missed": 0.0,
+        "cost_review": 101500.0,
+        "cost_wrong_block": 0.0,
+        "cost_llm": 4060.0,
+        "total": 105560.0
+      },
+      "copilot_saves_rs": 97440.0,
+      "copilot_saves_hours": 203.0
+    },
+    "0.1": {
+      "no_system": {
+        "queue": 0,
+        "missed_scams": 100.0,
+        "review_hours": 0,
+        "cost_missed": 1500000.0,
+        "cost_review": 0,
+        "cost_wrong_block": 0,
+        "cost_llm": 0,
+        "total": 1500000.0
+      },
+      "detector_only": {
+        "queue": 4060.0,
+        "queue_precision": 0.024630541871921183,
+        "missed_scams": 10.0,
+        "review_hours": 406.0,
+        "cost_missed": 150000.0,
+        "cost_review": 203000.0,
+        "cost_wrong_block": 0.0,
+        "cost_llm": 0.0,
+        "total": 353000.0
+      },
+      "detector_plus_copilot": {
+        "queue": 4060.0,
+        "queue_precision": 0.024630541871921183,
+        "missed_scams": 10.0,
+        "review_hours": 203.0,
+        "cost_missed": 150000.0,
+        "cost_review": 101500.0,
+        "cost_wrong_block": 0.0,
+        "cost_llm": 4060.0,
+        "total": 255560.0
+      },
+      "copilot_saves_rs": 97440.0,
+      "copilot_saves_hours": 203.0
+    },
+    "0.2": {
+      "no_system": {
+        "queue": 0,
+        "missed_scams": 100.0,
+        "review_hours": 0,
+        "cost_missed": 1500000.0,
+        "cost_review": 0,
+        "cost_wrong_block": 0,
+        "cost_llm": 0,
+        "total": 1500000.0
+      },
+      "detector_only": {
+        "queue": 4060.0,
+        "queue_precision": 0.024630541871921183,
+        "missed_scams": 20.0,
+        "review_hours": 406.0,
+        "cost_missed": 300000.0,
+        "cost_review": 203000.0,
+        "cost_wrong_block": 0.0,
+        "cost_llm": 0.0,
+        "total": 503000.0
+      },
+      "detector_plus_copilot": {
+        "queue": 4060.0,
+        "queue_precision": 0.024630541871921183,
+        "missed_scams": 20.0,
+        "review_hours": 203.0,
+        "cost_missed": 300000.0,
+        "cost_review": 101500.0,
+        "cost_wrong_block": 0.0,
+        "cost_llm": 4060.0,
+        "total": 405560.0
+      },
+      "copilot_saves_rs": 97440.0,
+      "copilot_saves_hours": 203.0
+    }
+  }
+}

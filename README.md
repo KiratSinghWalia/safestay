@@ -22,7 +22,11 @@
 
 **Honest limits:** synthetic data and small test sets (100 messages each); too many normal messages still reach review (only 2.5% of reviews are scams); the time saving is an assumption, not measured with real reviewers. Details: [evaluation report](docs/ch4_eval.md).
 
+**Read next:** [one-page leadership memo + A/B test design](docs/leadership_memo.md) · [full evaluation report](docs/ch4_eval.md)
+
 ## Run it (3 commands, no API key needed)
+
+Requires [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 for you).
 
 ```bash
 git clone https://github.com/KiratSinghWalia/safestay.git && cd safestay
@@ -57,3 +61,8 @@ flowchart LR
 | **Investigator** | Sees everything in one screen and decides | The copilot recommends; a human decides |
 
 <!-- Next sections (Lesson 5.2 step 3): results in detail, what I'd do with real data, limitations, next steps, repo map -->
+
+
+## License
+
+MIT for the code. All data is synthetic and generated for this project.
