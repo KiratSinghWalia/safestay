@@ -25,7 +25,7 @@
 ## Run it (3 commands, no API key needed)
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/safestay.git && cd safestay
+git clone https://github.com/KiratSinghWalia/safestay.git && cd safestay
 uv sync && uv run python -m detect.train          # install, then rebuild the detector (~10 s)
 uv run streamlit run app/streamlit_app.py         # demo opens at http://localhost:8501
 ```
