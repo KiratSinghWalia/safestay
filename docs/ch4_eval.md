@@ -13,7 +13,7 @@ Every run writes `reports/run_manifest.json`: git commit, settings, input-file h
 | Copilot | cache hits are re-checked, so new checks also cover saved memos | the cache skipped validation |
 | Retrieval | detector-label safety net adds the whole rule family, not one rule | all 4 missed memo rules had never been retrieved |
 | Data | data v2: 25 new scenario cards, realistic but fictional identifiers | remove synthetic shortcuts, add post-booking and Hinglish scams |
-| Detector | v2 = same char TF-IDF + LR recipe on data v2, threshold 0.30 | better honest score, a third fewer false alarms |
+| Detector | v2 = same char TF-IDF + LR recipe on data v2, threshold 0.30 | better honest score; about a quarter fewer false alarms at the same catch rate |
 | Demo | `app/streamlit_app.py`: case review + headline numbers + limits | investigators and interviewers see one case end to end |
 
 ## 2. Data v2
@@ -34,7 +34,8 @@ Every run writes `reports/run_manifest.json`: git commit, settings, input-file h
 | test 1 macro-F1 | 0.842 | **0.883** | 0.827 [0.79-0.86] |
 | **test 1, synthetic clues removed** | 0.671 | **0.786** | 0.805 [0.79-0.82] |
 | test 1 AUC (scam vs legit) | 0.871 | **0.904** | 0.851 |
-| test 1 legit wrongly flagged (at 0.40) | 21/40 | **13/40** | 6.3/40 (but 8.7 scams missed) |
+| **test 1 at operating threshold (v1 0.40, v2 0.30): scams caught / legit wrongly flagged** | 60/60 / 21/40 | **60/60 / 16/40** | - |
+| test 1 legit wrongly flagged at a fixed 0.40 | 21/40 | 13/40 (but 2 scams missed) | 6.3/40 (but 8.7 scams missed) |
 | test 2 macro-F1 | 0.830 | 0.989 | 0.905 |
 | test 1 Hinglish macro-F1 | 0.915 | 0.853 | 0.693 |
 | test 2 Hinglish macro-F1 | 0.973 | 1.0 | 0.675 |
@@ -90,8 +91,8 @@ With detector v2, 14 of the 16 are flagged. The 2 no longer flagged are both leg
 ## 6. Where it fails (slices, `reports/ch4_slices.md`)
 
 - **Hinglish memos:** 3/22 wrong sentences (14%) vs English 1/25 (4%); the one wrong sentence shown as supported is Hinglish.
-- **Hard negatives** (legit messages that look risky): 12/21 wrongly flagged vs 1/19 ordinary legit (detector v2 at 0.40; somewhat higher at 0.30). The largest source of review load.
-- Scams caught (v2 at 0.40): 58/60; disguised evidence 16/17; Hinglish 26/28; post-booking 28/30.
+- **Hard negatives** (legit messages that look risky): **15/21 wrongly flagged** at the 0.30 operating threshold (12/21 at 0.40) vs 1/19 ordinary legit. The largest source of review load.
+- Scams caught at the 0.30 operating threshold: 60/60. (At 0.40: 58/60; disguised 16/17; Hinglish 26/28; post-booking 28/30.)
 
 ## 7. Known limits
 
