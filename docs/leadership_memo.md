@@ -41,3 +41,31 @@ A prototype that **flags risky guest–host messages (English and Hinglish), wri
 - **Language gaps:** memos on Hinglish conversations had more errors (3/22 sentences vs 1/25 in English).
 - **Unverified assumptions:** all results come from synthetic data and small test sets (100 messages each), and the review-time saving has not been measured with real investigators. Step 1 exists to test exactly this.
 - **Stop if:** the memo saves under ~10 seconds per case, or investigators trust wrong memo sentences (today 1 in 47 sentences is wrong but marked as checked).
+
+---
+
+## Appendix: A/B test of an in-chat guest warning
+
+**Question:** when a message in a guest's conversation is flagged, does showing the guest a warning ("Never pay or share contact details outside the app") reduce scam losses without costing bookings?
+
+**Design**
+- **Randomize by guest** (50/50), so one guest always sees the same experience across conversations.
+- **Analyze only triggered guests:** those whose conversation had a flagged message. Control guests are logged as "would have seen the warning", so both groups are the same kind of people.
+- **Primary metric:** confirmed scam loss within 30 days, per triggered guest.
+- **Fast proxy:** guest sends payment or contact details after the flagged message (measurable in days).
+- **Guardrails:** booking conversion (non-inferiority: may fall by at most 1 point), message volume, host complaints.
+- **Run at least 2 full weeks** (weekly patterns), check the 50/50 split is real, pre-register English vs Hinglish as a segment, and wait 30 days after the last guest joins before reading the primary metric.
+
+**Sample size** (two-sided α = 0.05, power 80%; baselines are assumptions, see `eval/power.py`)
+
+| Metric | Assumed baseline | Effect to detect | Guests per group |
+|---|---|---|---|
+| Confirmed scam loss | 0.5% of triggered guests | −30% | 29,294 |
+| Confirmed scam loss | 0.5% | −50% | 9,116 |
+| Proxy: shares details after flag | 5% | −20% | 6,726 |
+| Bookings: "no change" test | 20% | −2% relative | 155,792 |
+| Bookings: non-inferiority, at most −1 point (one-sided 5%) | 20% | margin 1 point | 19,784 |
+
+**Reading:** the scam metric is rare, so it needs about 29,000 triggered guests per group to detect a 30% drop. Testing bookings as "no change at all" would need five times that, so the guardrail is set as non-inferiority instead. Duration = (2 × guests per group) ÷ triggered guests per day, plus 30 days of follow-up.
+
+**Decision rule:** ship the warning if scam loss (or the proxy, while confirmations accrue) falls significantly **and** bookings stay within the 1-point margin; otherwise refine the trigger (it fires mostly on normal conversations today) before re-testing.
