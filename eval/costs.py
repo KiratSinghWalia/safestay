@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 A = {
     "messages": 10_000,
     "fraud_rate": 0.01,              # 1% of messages are scams
-    "flag_threshold": 0.40,          # detector score >= this -> human review
     "cost_missed_scam": 15_000,      # Rs, from Chapter 2
     "cost_wrong_block": 2_000,       # Rs, from Chapter 2 (we never auto-block, so only via reviewer error)
     "cost_review": 50,               # Rs per review WITHOUT a memo (Chapter 2)
@@ -27,7 +26,8 @@ A = {
 REVIEW_MISS_RATES = [0.0, 0.10, 0.20]   # share of flagged scams a reviewer fails to stop
 
 
-def detector_rates(threshold: float) -> dict:
+def detector_rates() -> dict:
+    """Test-1 rates at the detector's own cutoff: allow_below in artifacts/detector_meta.json."""
     det = Detector.load()
     scam_hit = scam_n = legit_hit = legit_n = 0
     for r in map(json.loads, open(ROOT / "data/final/test.jsonl")):
@@ -36,7 +36,7 @@ def detector_rates(threshold: float) -> dict:
             legit_n += 1; legit_hit += flagged
         else:
             scam_n += 1; scam_hit += flagged
-    return {"scams": scam_n, "scams_flagged": scam_hit, "legit": legit_n, "legit_flagged": legit_hit,
+    return {"threshold": det.allow_below, "scams": scam_n, "scams_flagged": scam_hit, "legit": legit_n, "legit_flagged": legit_hit,
             "tpr": scam_hit / scam_n, "fpr": legit_hit / legit_n}
 
 
@@ -71,7 +71,7 @@ def main() -> None:
     ap.add_argument("--fpr", type=float, help="override legit flag rate")
     args = ap.parse_args()
 
-    rates = detector_rates(A["flag_threshold"])
+    rates = detector_rates()
     tpr = args.tpr if args.tpr is not None else rates["tpr"]
     fpr = args.fpr if args.fpr is not None else rates["fpr"]
 
