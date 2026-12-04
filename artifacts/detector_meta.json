@@ -1,6 +1,6 @@
 {
   "name": "safestay-detector",
-  "created_at": "2026-12-04T14:27:39+00:00",
+  "created_at": "2026-12-04T14:37:51+00:00",
   "model": "char_wb TF-IDF + LogisticRegression(class_weight=balanced)",
   "input_format": "[sender_role][booking_status] text",
   "labels": [
