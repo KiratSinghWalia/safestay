@@ -13,7 +13,7 @@ from detect.policy import NO_BLOCK, policy_cost, scam_scores
 from detect.tfidf_baseline import build_model
 HELD_OUT_STYLES = {"at_dot", "leet_keyword"}  # disguise styles that appear ONLY in test
 # Frozen in Lesson 2.4 on val. Do NOT change these after looking at test.
-POLICY_LOW, POLICY_HIGH = 0.40, NO_BLOCK
+POLICY_LOW, POLICY_HIGH = 0.30, NO_BLOCK   # Ch4: cheapest never-auto-block cut-off on val (data v2)
 SHORT = ["legit", "contact", "payment", "phishing"]
 def minimal_pairs_check(model) -> None:
     """Predict both sides of every minimal pair; a pair passes only if BOTH sides are right."""
