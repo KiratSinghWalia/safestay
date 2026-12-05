@@ -136,10 +136,6 @@ I don't know Airbnb's internal systems, so these are the questions I would start
 | `cache/memos/` | saved memos, so the demo and evaluation run without an API key |
 | `docs/` | leadership memo, evaluation report, screenshots |
 
-## How this was built
-
-Built in five stages (data, detection, copilot, proof, ship) with an AI assistant as a pair programmer. I made the design decisions, labeled and checked the test data and memo sentences, and every number above comes from scripts in this repo.
-
 ## License
 
 MIT for the code. All data is synthetic and generated for this project.
